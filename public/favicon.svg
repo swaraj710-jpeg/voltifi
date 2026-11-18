@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#0B111A"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#borderGrad)" stroke-width="2.5"/>
+  <path d="M14 18L29.5 48H34.5L50 18H42.5L32 39.5L21.5 18H14Z" fill="url(#cyanGrad)" filter="url(#glow)"/>
+  <path d="M30 14L25 27H33L29 38L40 24H32L36 14H30Z" fill="#00E5FF"/>
+  <defs>
+    <linearGradient id="cyanGrad" x1="14" y1="18" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00E5FF"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00E5FF" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#10B981" stop-opacity="0.3"/>
+    </linearGradient>
+    <filter id="glow" x="6" y="10" width="52" height="46" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+</svg>
