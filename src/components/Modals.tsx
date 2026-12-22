@@ -21,27 +21,26 @@ export const ProductSpecModal: React.FC<ProductSpecModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl rounded-3xl bg-[#121C29] border border-[#00E5FF]/60 shadow-[0_0_50px_rgba(0,229,255,0.28)] overflow-hidden"
+        className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-[#213263]/10 bg-white shadow-[0_20px_60px_rgba(33,50,99,0.2)]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[#0B111A]/80 border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:border-[#00E5FF] transition-colors cursor-pointer"
+          className="absolute right-4 top-4 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#213263]/15 bg-white text-slate-600 transition-colors hover:border-[#3B82F6] hover:text-[#2563EB]"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-12">
-          <div className="md:col-span-5 relative min-h-[220px] bg-[#0B111A]">
+          <div className="relative min-h-[220px] bg-[#F5F8FF] md:col-span-5">
             <img
               src={product.image}
               alt={product.title}
-              className="w-full h-full object-cover"
+              className="h-full w-full object-contain p-6"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#121C29] via-transparent to-transparent md:bg-gradient-to-r" />
             <div className="absolute bottom-3 left-3 right-3">
-              <span className="inline-block px-2.5 py-1 rounded-full bg-[#0B111A]/90 border border-[#00E5FF]/50 text-[11px] font-mono-tech text-[#00E5FF]">
+              <span className="inline-block rounded-full border border-[#2563EB]/20 bg-white/90 px-2.5 py-1 text-[11px] font-mono-tech text-[#2563EB]">
                 {product.powerRange}
               </span>
             </div>
@@ -49,33 +48,33 @@ export const ProductSpecModal: React.FC<ProductSpecModalProps> = ({
 
           <div className="md:col-span-7 p-6 space-y-4">
             <div>
-              <h3 className="font-display text-2xl font-bold text-white">{product.title}</h3>
-              <p className="text-sm text-[#94A3B8] mt-0.5">{product.shortDesc}</p>
+              <h3 className="font-display text-2xl font-bold text-[#213263]">{product.title}</h3>
+              <p className="mt-0.5 text-sm text-[#475569]">{product.shortDesc}</p>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
               {product.keySpecs.map((spec) => (
                 <div
                   key={spec.label}
-                  className="p-2.5 rounded-xl bg-[#0B111A]/90 border border-white/10"
+                  className="rounded-xl border border-[#213263]/10 bg-[#F5F8FF] p-2.5"
                 >
-                  <div className="text-[10px] uppercase tracking-wider text-[#94A3B8]">
+                  <div className="text-[10px] uppercase tracking-wider text-[#64748B]">
                     {spec.label}
                   </div>
-                  <div className="text-xs font-semibold text-white mt-0.5">{spec.value}</div>
+                  <div className="mt-0.5 text-xs font-semibold text-[#213263]">{spec.value}</div>
                 </div>
               ))}
             </div>
 
             <div>
-              <div className="text-xs font-medium text-[#94A3B8] mb-1.5">Ideal Deployment Sites:</div>
+              <div className="mb-1.5 text-xs font-medium text-[#64748B]">Ideal Deployment Sites:</div>
               <div className="flex flex-wrap gap-1.5">
                 {product.idealFor.map((place) => (
                   <span
                     key={place}
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-200"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#213263]/10 bg-[#F5F8FF] px-2.5 py-0.5 text-xs text-slate-700"
                   >
-                    <CheckCircle2 className="w-3 h-3 text-[#14B8A6]" />
+                    <CheckCircle2 className="w-3 h-3 text-[#2563EB]" />
                     {place}
                   </span>
                 ))}
@@ -86,7 +85,7 @@ export const ProductSpecModal: React.FC<ProductSpecModalProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectForConsultation(product)}
-                className="btn-glow-teal w-full py-3 rounded-full text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer"
+                className="btn-primary-glow w-full py-3 rounded-full text-sm font-semibold text-white flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Configure {product.title} in Consultation</span>
                 <ArrowRight className="w-4 h-4" />
@@ -127,13 +126,13 @@ export const PartnerLoginModal: React.FC<PartnerLoginModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md rounded-3xl bg-[#121C29] border border-[#14B8A6]/60 shadow-[0_0_45px_rgba(20,184,166,0.28)] p-6 sm:p-7"
+        className="relative w-full max-w-md rounded-3xl border border-[#213263]/10 bg-white p-6 shadow-[0_20px_60px_rgba(33,50,99,0.2)] sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
           aria-label="Close login modal"
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#0B111A] border border-white/10 flex items-center justify-center text-slate-400 hover:text-white cursor-pointer"
+          className="absolute right-4 top-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#213263]/15 bg-white text-slate-500 hover:text-[#2563EB]"
         >
           <X className="w-4 h-4" />
         </button>
@@ -141,48 +140,54 @@ export const PartnerLoginModal: React.FC<PartnerLoginModalProps> = ({
         {viewMode === 'login' ? (
           <div className="space-y-5">
             <div className="text-center">
-              <div className="voltifi-nav-logo text-xl tracking-widest mb-1">VOLTIFI</div>
-              <h3 className="font-display text-xl font-bold text-white">
+              <div className="mx-auto mb-2 h-9 w-32 overflow-hidden rounded-lg bg-[#213263]">
+                <img
+                  src="/images/voltifi-logo.jpeg"
+                  alt="VOLTIFI"
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+              <h3 className="font-display text-xl font-bold text-[#213263]">
                 Partner CMS &amp; Telemetry Login
               </h3>
-              <p className="text-xs text-[#94A3B8] mt-1">
+              <p className="mt-1 text-xs text-[#64748B]">
                 Monitor live charger uptime, energy dispensed, and instant settlement payouts.
               </p>
             </div>
 
             <form onSubmit={handleDemoSignIn} className="space-y-3.5">
               <label className="capsule-input-wrap rounded-full px-5 py-2.5 block">
-                <span className="block text-[11px] text-[#94A3B8]">Partner ID or Email*</span>
+                <span className="block text-[11px] text-[#64748B]">Partner ID or Email*</span>
                 <input
                   type="text"
                   value={partnerId}
                   onChange={(e) => setPartnerId(e.target.value)}
                   placeholder="partner@voltifi.in"
-                  className="w-full bg-transparent text-sm text-white focus:outline-none mt-0.5"
+                  className="mt-0.5 w-full bg-transparent text-sm text-[#0F172A] focus:outline-none"
                 />
               </label>
 
               <label className="capsule-input-wrap rounded-full px-5 py-2.5 block">
-                <span className="block text-[11px] text-[#94A3B8]">Password / OTP*</span>
+                <span className="block text-[11px] text-[#64748B]">Password / OTP*</span>
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-transparent text-sm text-white focus:outline-none mt-0.5"
+                  className="mt-0.5 w-full bg-transparent text-sm text-[#0F172A] focus:outline-none"
                 />
               </label>
 
               <button
                 type="submit"
-                className="btn-glow-teal w-full py-3 rounded-full text-sm font-semibold text-white cursor-pointer"
+                className="btn-primary-glow w-full py-3 rounded-full text-sm font-semibold text-white cursor-pointer"
               >
                 Access Live CMS Dashboard
               </button>
             </form>
 
-            <div className="text-center pt-2 border-t border-white/10">
-              <p className="text-xs text-[#94A3B8]">
+            <div className="border-t border-[#213263]/10 pt-2 text-center">
+              <p className="text-xs text-[#64748B]">
                 Not a Voltifi infrastructure partner yet?{' '}
                 <button
                   type="button"
@@ -190,7 +195,7 @@ export const PartnerLoginModal: React.FC<PartnerLoginModalProps> = ({
                     onClose();
                     onBookConsultation();
                   }}
-                  className="text-[#00E5FF] font-medium hover:underline cursor-pointer"
+                  className="text-[#3B82F6] font-medium hover:underline cursor-pointer"
                 >
                   Book a Free Consultation
                 </button>
@@ -201,49 +206,49 @@ export const PartnerLoginModal: React.FC<PartnerLoginModalProps> = ({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono-tech text-[#10B981]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono-tech text-[#2563EB]">
                   <Radio className="w-3.5 h-3.5 animate-pulse" /> OCPP 2.0.1 LIVE TELEMETRY
                 </span>
-                <h4 className="font-display text-lg font-bold text-white">
+                <h4 className="font-display text-lg font-bold text-[#213263]">
                   Pune Sahakar Nagar Hub #04
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={() => setViewMode('login')}
-                className="text-xs text-[#94A3B8] hover:text-white underline cursor-pointer"
+                className="cursor-pointer text-xs text-[#64748B] underline hover:text-[#2563EB]"
               >
                 Sign out
               </button>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="p-3 rounded-2xl bg-[#0B111A] border border-[#10B981]/40">
-                <div className="text-[11px] text-[#94A3B8]">Today&apos;s Revenue</div>
-                <div className="text-lg font-bold text-[#10B981]">₹14,820</div>
-                <div className="text-[10px] text-emerald-400">+19.4% vs last week</div>
+              <div className="rounded-2xl border border-[#2563EB]/20 bg-[#F5F8FF] p-3">
+                <div className="text-[11px] text-[#64748B]">Today&apos;s Revenue</div>
+                <div className="text-lg font-bold text-[#2563EB]">₹14,820</div>
+                <div className="text-[10px] text-[#60A5FA]">+19.4% vs last week</div>
               </div>
-              <div className="p-3 rounded-2xl bg-[#0B111A] border border-[#00E5FF]/40">
-                <div className="text-[11px] text-[#94A3B8]">Active Sessions</div>
-                <div className="text-lg font-bold text-[#00E5FF]">5 / 6 Bays</div>
-                <div className="text-[10px] text-cyan-300">99.6% Network Uptime</div>
+              <div className="rounded-2xl border border-[#3B82F6]/20 bg-[#F5F8FF] p-3">
+                <div className="text-[11px] text-[#64748B]">Active Sessions</div>
+                <div className="text-lg font-bold text-[#3B82F6]">5 / 6 Bays</div>
+                <div className="text-[10px] text-[#60A5FA]">99.6% Network Uptime</div>
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#0B111A] border border-white/10 p-3 space-y-2 text-xs">
+            <div className="space-y-2 rounded-2xl border border-[#213263]/10 bg-[#F5F8FF] p-3 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-white font-medium flex items-center gap-1.5">
-                  <BatteryCharging className="w-4 h-4 text-[#00E5FF]" /> DC-120kW Dual Gun #1
+                <span className="flex items-center gap-1.5 font-medium text-[#213263]">
+                  <BatteryCharging className="w-4 h-4 text-[#3B82F6]" /> DC-120kW Dual Gun #1
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono-tech">
+                <span className="px-2 py-0.5 rounded-full bg-[#2563EB]/20 text-[#60A5FA] font-mono-tech">
                   CHARGING (84%)
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-white font-medium flex items-center gap-1.5">
-                  <Zap className="w-4 h-4 text-[#14B8A6]" /> Swap Locker Kiosk #2
+                <span className="flex items-center gap-1.5 font-medium text-[#213263]">
+                  <Zap className="w-4 h-4 text-[#2563EB]" /> Swap Locker Kiosk #2
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono-tech">
+                <span className="px-2 py-0.5 rounded-full bg-[#2563EB]/20 text-[#60A5FA] font-mono-tech">
                   14/16 PACKS READY
                 </span>
               </div>
@@ -255,7 +260,7 @@ export const PartnerLoginModal: React.FC<PartnerLoginModalProps> = ({
                 onClose();
                 onBookConsultation();
               }}
-              className="btn-glow-teal w-full py-3 rounded-full text-sm font-semibold text-white cursor-pointer"
+              className="btn-primary-glow w-full py-3 rounded-full text-sm font-semibold text-white cursor-pointer"
             >
               Deploy a Hub Like This — Book Consultation
             </button>

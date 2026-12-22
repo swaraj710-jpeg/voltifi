@@ -54,25 +54,27 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0F172A] selection:bg-[#10B981]/25 selection:text-[#064E3B]">
+    <div className="min-h-screen bg-white text-[#0F172A] selection:bg-[#2563EB]/20 selection:text-[#213263]">
       {/* =====================================================================
-          1. TOP NAVIGATION BAR (Statiq-inspired deep forest-emerald header)
+          1. TOP NAVIGATION BAR
       ====================================================================== */}
-      <header className="sticky top-0 z-40 w-full bg-[#052E24]/95 backdrop-blur-xl border-b border-[#10B981]/25 shadow-sm">
+      <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-[#213263] shadow-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between">
-          {/* Pure white geometric VOLTIFI wordmark */}
           <a
             href="#home"
             onClick={(e) => {
               e.preventDefault();
               scrollToSection('home');
             }}
-            className="voltifi-nav-logo text-xl sm:text-2xl tracking-[0.14em] select-none"
+            className="block h-9 w-32 overflow-hidden md:h-10 md:w-36"
           >
-            VOLTIFI
+            <img
+              src="/images/voltifi-logo.jpeg"
+              alt="VOLTIFI"
+              className="w-full h-full object-cover object-center"
+            />
           </a>
 
-          {/* Desktop Navigation Links + Glowing Pill CTA */}
           <nav className="hidden md:flex items-center gap-7 lg:gap-8">
             <a
               href="#home"
@@ -80,7 +82,7 @@ export function App() {
                 e.preventDefault();
                 scrollToSection('home');
               }}
-              className="text-sm font-medium text-white/90 hover:text-[#34D399] transition-colors"
+              className="text-sm font-medium text-white/90 hover:text-[#60A5FA] transition-colors"
             >
               About Us
             </a>
@@ -90,7 +92,7 @@ export function App() {
                 e.preventDefault();
                 scrollToSection('products');
               }}
-              className="text-sm font-medium text-white/90 hover:text-[#34D399] transition-colors"
+              className="text-sm font-medium text-white/90 hover:text-[#60A5FA] transition-colors"
             >
               Products
             </a>
@@ -100,7 +102,7 @@ export function App() {
                 e.preventDefault();
                 scrollToSection('how-it-works');
               }}
-              className="text-sm font-medium text-white/90 hover:text-[#34D399] transition-colors"
+              className="text-sm font-semibold text-white/90 hover:text-[#60A5FA] transition-colors"
             >
               How It Works
             </a>
@@ -110,7 +112,7 @@ export function App() {
                 e.preventDefault();
                 scrollToSection('deployments');
               }}
-              className="text-sm font-medium text-white/90 hover:text-[#34D399] transition-colors"
+              className="text-sm font-medium text-white/90 hover:text-[#60A5FA] transition-colors"
             >
               Deployments
             </a>
@@ -118,33 +120,31 @@ export function App() {
             <button
               type="button"
               onClick={() => scrollToSection('consultation')}
-              className="btn-glow-teal px-5 py-2 rounded-full text-sm font-display font-semibold text-white tracking-wide cursor-pointer"
+              className="rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-[#213263] shadow-sm transition-colors hover:bg-[#DCE5FB] cursor-pointer"
             >
               Book Consultation
             </button>
           </nav>
 
-          {/* Mobile Hamburger Trigger */}
           <button
             type="button"
             aria-label="Toggle Menu"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl bg-[#064E3B] border border-[#10B981]/40 text-white"
+            className="md:hidden p-2 rounded-xl border border-white/20 bg-[#152042] text-white transition-colors hover:bg-[#213263]"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#052E24]/98 border-b border-[#10B981]/30 px-6 py-5 space-y-3.5">
+          <div className="md:hidden border-b border-white/10 bg-[#152042] px-6 py-5 space-y-3.5">
             <a
               href="#home"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('home');
               }}
-              className="block text-sm font-medium text-white hover:text-[#34D399] py-1"
+              className="block text-sm font-medium text-white/90 hover:text-[#60A5FA] py-1"
             >
               About Us
             </a>
@@ -154,7 +154,7 @@ export function App() {
                 e.preventDefault();
                 scrollToSection('products');
               }}
-              className="block text-sm font-medium text-white hover:text-[#34D399] py-1"
+              className="block text-sm font-medium text-white/90 hover:text-[#60A5FA] py-1"
             >
               Products
             </a>
@@ -164,7 +164,7 @@ export function App() {
                 e.preventDefault();
                 scrollToSection('how-it-works');
               }}
-              className="block text-sm font-medium text-white hover:text-[#34D399] py-1"
+              className="block text-sm font-semibold text-white/90 hover:text-[#60A5FA] py-1"
             >
               How It Works
             </a>
@@ -174,7 +174,7 @@ export function App() {
                 e.preventDefault();
                 scrollToSection('deployments');
               }}
-              className="block text-sm font-medium text-white hover:text-[#34D399] py-1"
+              className="block text-sm font-medium text-white/90 hover:text-[#60A5FA] py-1"
             >
               Deployments
             </a>
@@ -182,7 +182,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => scrollToSection('consultation')}
-                className="btn-glow-teal w-full py-2.5 rounded-full text-sm font-display font-semibold text-white"
+                className="w-full rounded-full bg-white py-2.5 text-sm font-semibold text-[#213263] shadow-sm transition-colors hover:bg-[#DCE5FB]"
               >
                 Book Consultation
               </button>
@@ -197,53 +197,36 @@ export function App() {
         ====================================================================== */}
         <section
           id="home"
-          className="relative w-full min-h-[540px] sm:min-h-[630px] lg:min-h-[690px] flex flex-col justify-between overflow-hidden"
+          className="relative isolate overflow-hidden bg-gradient-to-r from-white via-[#F5F8FF] to-[#D6E3FB]"
         >
-          {/* Full-width atmospheric background image of EV charging & swapping hub at dusk */}
-          <div className="absolute inset-0 z-0">
-            <img
-              src="/images/hero-hub.png"
-              alt="Voltifi EV charging and battery swapping hub at dusk with electric scooters and white electric SUV"
-              className="w-full h-full object-cover object-center sm:object-[center_60%]"
-            />
-            {/* Top dark navy atmospheric blend for glowing VOLTIFI title legibility */}
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(180deg, rgba(11,17,26,0.92) 0%, rgba(11,17,26,0.52) 28%, rgba(11,17,26,0.22) 62%, rgba(11,17,26,0.96) 96%, #0B111A 100%)',
-              }}
-            />
-            {/* Left-side subtle dark gradient for left-aligned hero copy overlay */}
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(90deg, rgba(11,17,26,0.78) 0%, rgba(11,17,26,0.35) 48%, transparent 80%)',
-              }}
-            />
-          </div>
-
-          {/* Hero Content Container */}
-          <div className="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-11 pb-24 sm:pb-32 flex-1 flex flex-col">
-            {/* Top-Center Focal Branding: Large glowing electric-cyan "VOLTIFI" + "Limited liability partnership." */}
-            <div className="text-center mx-auto mb-10 sm:mb-14">
-              <h1 className="voltifi-hero-logo text-5xl sm:text-7xl md:text-[82px] leading-none select-none">
+          <div className="pointer-events-none absolute -right-20 top-8 h-[34rem] w-[34rem] rounded-full border border-[#213263]/5 opacity-80" />
+          <div className="pointer-events-none absolute right-8 top-24 h-[25rem] w-[25rem] rounded-full border border-[#60A5FA]/15 opacity-70" />
+          <div className="relative mx-auto grid min-w-0 min-h-[620px] max-w-7xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:min-h-[680px] lg:grid-cols-12 lg:gap-8 lg:px-8">
+            <div className="col-span-full -mb-6 text-center">
+              <p className="font-brand text-3xl font-extrabold tracking-[0.14em] text-[#213263] sm:text-4xl">
                 VOLTIFI
+              </p>
+              <p className="mt-1 whitespace-nowrap font-sans text-[10px] tracking-[0.22em] text-[#213263]/80 sm:text-xs">
+                LIMITED LIABILITY PARTNERSHIP.
+              </p>
+            </div>
+            <div className="relative z-10 min-w-0 max-w-xl lg:col-span-5">
+              <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-[#111827] sm:text-5xl lg:text-6xl">
+                POWERING THE FUTURE
               </h1>
-              <p className="font-display text-xs sm:text-base md:text-lg text-white/95 tracking-[0.26em] uppercase mt-2.5 font-normal">
-                Limited liability partnership.
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-[#4B5563] sm:text-lg">
+                VOLTIFI delivers smart, reliable EV solutions, including AC and DC chargers and battery swapping stations, accelerating the shift towards a cleaner, smarter electric future.
               </p>
             </div>
 
-            {/* Left-Aligned Hero Copy Overlay */}
-            <div className="max-w-lg mt-2 sm:mt-4">
-              <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-[1.12] tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
-                POWERING THE FUTURE
-              </h2>
-              <p className="mt-3.5 text-base sm:text-lg text-white/90 font-normal leading-relaxed max-w-md drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-                VOLTIFI delivers smart, reliable EV solutions, including AC and DC chargers and battery swapping stations, accelerating the shift towards a cleaner, smarter electric future.
-              </p>
+            <div className="relative mx-auto w-full min-w-0 max-w-[700px] lg:col-span-7 lg:max-w-none">
+              <div className="pointer-events-none absolute left-1/2 top-1/2 h-[90%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#213263]/5" />
+              <div className="pointer-events-none absolute left-1/2 top-1/2 h-[72%] w-[72%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#60A5FA]/15" />
+              <img
+                src="/images/hero-ev-charger.png"
+                alt="VOLTIFI DC fast charging station and electric sedan"
+                className="relative z-10 h-auto w-full max-w-[700px] object-contain drop-shadow-[0_24px_38px_rgba(33,50,99,0.16)]"
+              />
             </div>
           </div>
         </section>
@@ -251,31 +234,31 @@ export function App() {
         {/* =====================================================================
             3. MARKET OPPORTUNITY SECTION ("INDIA IS GOING ELECTRIC. ARE YOU READY TO CHARGE AHEAD?")
         ====================================================================== */}
-        <section className="relative z-10 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <section className="relative z-10 overflow-hidden bg-gradient-to-br from-white via-[#F5F8FF] to-[#EEF2FF] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="relative z-10 max-w-5xl mx-auto">
             {/* Heading & Subtitle */}
             <div className="text-center sm:text-left max-w-2xl mb-8 sm:mb-10">
               <h2 className="font-display text-3xl sm:text-4xl md:text-[42px] font-bold leading-tight tracking-tight">
-                <span className="text-[#052E24]">INDIA IS GOING ELECTRIC</span>
+                <span className="text-[#213263]">INDIA IS GOING ELECTRIC</span>
                 <br />
-                <span className="text-[#059669]">
+                <span className="text-[#2563EB]">
                   ARE YOU READY TO CHARGE AHEAD?
                 </span>
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#334155] leading-relaxed max-w-xl">
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#475569] sm:text-base">
                 As India moves towards its 2030 EV adoption ambitions, opportunities for innovative charging and battery-swapping infrastructure are expanding. Be Part of the Transformation.
               </p>
             </div>
 
-            {/* Two side-by-side Statiq-themed contrasting cards */}
+            {/* Two side-by-side opportunity cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl relative">
-              {/* Left Card: ₹10,000+cr (Statiq Forest-Emerald Box) */}
-              <div className="rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden bg-gradient-to-br from-[#052E24] via-[#064E3B] to-[#047857] border-2 border-[#10B981] shadow-[0_14px_32px_rgba(5,150,105,0.22)] hover:-translate-y-1 transition-all duration-300">
+              {/* Left Card: ₹10,000+cr */}
+              <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#213263]/10 bg-white/80 p-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 sm:p-7">
                 <div>
-                  <div className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                  <div className="font-display text-3xl font-bold tracking-tight text-[#213263] sm:text-4xl">
                     ₹10,000+cr
                   </div>
-                  <p className="text-sm sm:text-base text-emerald-50 mt-1 leading-snug max-w-[240px]">
+                  <p className="mt-1 max-w-[240px] text-sm leading-snug text-[#475569] sm:text-base">
                     total PM E-Drive Scheme Budget
                   </p>
                 </div>
@@ -283,20 +266,20 @@ export function App() {
                 <RupeeTrendGraphic />
               </div>
 
-              {/* Right Card: 24.8% YoY (Statiq Deep Teal-Ocean Box) */}
-              <div className="rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden bg-gradient-to-br from-[#083344] via-[#0F4C5C] to-[#0D9488] border-2 border-[#2DD4BF] shadow-[0_14px_32px_rgba(13,148,136,0.22)] hover:-translate-y-1 transition-all duration-300">
+              {/* Right Card: 24.8% YoY */}
+              <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#213263]/10 bg-white/80 p-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 sm:p-7">
                 <div>
-                  <div className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                  <div className="font-display text-3xl font-bold tracking-tight text-[#213263] sm:text-4xl">
                     24.8% YoY*
                   </div>
-                  <p className="text-sm sm:text-base text-teal-50 mt-1 leading-snug">
+                  <p className="mt-1 text-sm leading-snug text-[#475569] sm:text-base">
                     growth
                   </p>
                 </div>
 
                 <YoYGrowthChart />
               </div>
-              <p className="absolute top-full left-0 right-0 mt-2 text-right text-xs text-slate-500">
+              <p className="absolute left-0 right-0 top-full mt-2 text-right text-xs text-slate-500">
                 *Growth figures may vary from year to year.
               </p>
             </div>
@@ -306,87 +289,58 @@ export function App() {
         {/* =====================================================================
             4. PRODUCTS SECTION ("DISCOVER OUR PRODUCTS")
         ====================================================================== */}
-        <section id="products" className="relative z-10 py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <section id="products" className="relative z-10 bg-gradient-to-b from-white to-[#F5F8FF] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-5xl mx-auto">
             {/* Centered Heading & Subtitle */}
             <div className="text-center mb-10 sm:mb-12">
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#052E24] uppercase tracking-wide">
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#213263] uppercase tracking-wide">
                 DISCOVER OUR PRODUCTS
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#334155]">
+              <p className="mt-2 text-sm text-[#475569] sm:text-base">
                 Smart EV charging solutions for every requirement.
               </p>
             </div>
 
-            {/* 3-Column Grid of Cohesive Statiq-Themed Product Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {PRODUCTS_DATA.map((product, idx) => {
-                const productCardThemes = [
-                  {
-                    border: 'border-2 border-[#10B981] shadow-[0_14px_30px_rgba(5,150,105,0.22)] hover:shadow-[0_18px_38px_rgba(5,150,105,0.35)]',
-                    bodyBg: 'bg-gradient-to-br from-[#052E24] via-[#064E3B] to-[#047857]',
-                    fadeColor: '#052E24',
-                    badgeBorder: 'border-[#34D399] text-[#6EE7B7]',
-                  },
-                  {
-                    border: 'border-2 border-[#14B8A6] shadow-[0_14px_30px_rgba(13,148,136,0.22)] hover:shadow-[0_18px_38px_rgba(13,148,136,0.35)]',
-                    bodyBg: 'bg-gradient-to-br from-[#083344] via-[#0F4C5C] to-[#0D9488]',
-                    fadeColor: '#083344',
-                    badgeBorder: 'border-[#2DD4BF] text-[#99F6E4]',
-                  },
-                  {
-                    border: 'border-2 border-[#059669] shadow-[0_14px_30px_rgba(6,95,70,0.22)] hover:shadow-[0_18px_38px_rgba(6,95,70,0.35)]',
-                    bodyBg: 'bg-gradient-to-br from-[#0F172A] via-[#133A36] to-[#065F46]',
-                    fadeColor: '#0F172A',
-                    badgeBorder: 'border-[#10B981] text-[#6EE7B7]',
-                  },
-                ];
-                const theme = productCardThemes[idx % productCardThemes.length];
-
-                return (
-                  <div
-                    key={product.id}
-                    onClick={() => setSelectedProductModal(product)}
-                    className={`rounded-2xl overflow-hidden flex flex-col h-[390px] sm:h-[420px] cursor-pointer group relative hover:-translate-y-1.5 transition-all duration-300 ${theme.border}`}
-                  >
-                    {/* Top 65% Product Photography */}
-                    <div className="relative h-[65%] w-full overflow-hidden bg-[#052E24]">
-                      <img
-                        src={product.image}
-                        alt={product.title}
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                      />
-                      {/* Smooth bottom fade into colorful card text area */}
-                      <div
-                        className="absolute inset-x-0 bottom-0 h-20 pointer-events-none"
-                        style={{
-                          background: `linear-gradient(180deg, transparent 0%, ${theme.fadeColor} 100%)`,
-                        }}
-                      />
-                      {/* Subtle hover badge for technical specs */}
-                      <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                        <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#052E24]/90 border text-[11px] font-mono-tech shadow-lg ${theme.badgeBorder}`}
-                        >
-                          Specs <ArrowUpRight className="w-3 h-3" />
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Bottom 35% Centered Title & Description */}
-                    <div
-                      className={`h-[35%] px-5 pb-5 pt-2 flex flex-col items-center justify-center text-center ${theme.bodyBg}`}
-                    >
-                      <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-[#A7F3D0] transition-colors">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+              {PRODUCTS_DATA.map((product) => (
+                <button
+                  key={product.id}
+                  type="button"
+                  onClick={() => setSelectedProductModal(product)}
+                  aria-label={`${product.title} Specs`}
+                  className="group relative min-w-0 cursor-pointer text-center"
+                >
+                  <span className="relative block">
+                    <img
+                      src={product.image}
+                      alt={product.title}
+                      className="mx-auto h-[340px] w-full object-contain transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-105 drop-shadow-[0_20px_28px_rgba(33,50,99,0.16)] md:h-[400px]"
+                    />
+                    <span className="pointer-events-none absolute inset-3 hidden flex-col items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 md:flex">
+                      <span className="rounded-full bg-white/85 px-4 py-1.5 font-display text-xl font-bold text-[#213263] backdrop-blur-sm sm:text-2xl">
                         {product.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm text-emerald-50/90 leading-snug max-w-[250px]">
+                      </span>
+                      <span className="mt-2 max-w-[250px] rounded-full bg-white/85 px-4 py-1.5 text-sm leading-snug text-[#475569] backdrop-blur-sm">
                         {product.shortDesc}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+                      </span>
+                      <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-[#2563EB] backdrop-blur-sm">
+                        Specs <ArrowUpRight className="h-3 w-3" />
+                      </span>
+                    </span>
+                  </span>
+                  <span className="mt-3 flex flex-col items-center md:hidden">
+                    <span className="font-display text-xl font-bold text-[#213263]">
+                      {product.title}
+                    </span>
+                    <span className="mt-1 max-w-[280px] text-sm leading-snug text-[#475569]">
+                      {product.shortDesc}
+                    </span>
+                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#2563EB]">
+                      Specs <ArrowUpRight className="h-3 w-3" />
+                    </span>
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </section>
@@ -394,11 +348,11 @@ export function App() {
         {/* =====================================================================
             5. PROCESS SECTION ("HOW IT WORKS")
         ====================================================================== */}
-        <section id="how-it-works" className="relative z-10 py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <section id="how-it-works" className="relative z-10 bg-[#F5F8FF] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-5xl mx-auto">
             {/* Centered Heading */}
             <div className="text-center mb-12 sm:mb-14">
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#0B111A] uppercase tracking-wide">
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#213263] uppercase tracking-wide">
                 HOW IT WORKS
               </h2>
             </div>
@@ -452,7 +406,7 @@ export function App() {
                         />
                       </div>
 
-                      <h3 className="font-display text-sm sm:text-[15px] font-bold text-[#0B111A] leading-snug mb-1.5 group-hover:text-[#14B8A6] transition-colors">
+                      <h3 className="font-display text-sm sm:text-[15px] font-bold text-[#0B111A] leading-snug mb-1.5 group-hover:text-[#2563EB] transition-colors">
                         {step.title}
                       </h3>
 
@@ -470,37 +424,31 @@ export function App() {
         {/* =====================================================================
             6. DEPLOYMENT LOCATIONS ("WHERE WE DEPLOY")
         ====================================================================== */}
-        <section id="deployments" className="relative z-10 py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <section id="deployments" className="relative z-10 bg-gradient-to-b from-white to-[#F5F8FF] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-5xl mx-auto">
             {/* Centered Heading */}
             <div className="text-center mb-10 sm:mb-12">
-              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#052E24] uppercase tracking-wide">
+              <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#213263] uppercase tracking-wide">
                 WHERE WE DEPLOY
               </h2>
             </div>
 
-            {/* 4-Column Grid of Harmonized Statiq-Themed Contrasting Cards */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              {DEPLOYMENT_LOCATIONS.map((loc, idx) => {
-                const deployBoxStyles = [
-                  'bg-gradient-to-br from-[#052E24] to-[#065F46] border-2 border-[#10B981] shadow-[0_12px_26px_rgba(5,150,105,0.22)] hover:from-[#0C4A6E] hover:to-[#0284C7] hover:border-[#38BDF8] hover:shadow-[0_14px_30px_rgba(2,132,199,0.38)]',
-                  'bg-gradient-to-br from-[#083344] to-[#0E7490] border-2 border-[#2DD4BF] shadow-[0_12px_26px_rgba(14,116,144,0.22)] hover:from-[#0C4A6E] hover:to-[#0284C7] hover:border-[#38BDF8] hover:shadow-[0_14px_30px_rgba(2,132,199,0.38)]',
-                  'bg-gradient-to-br from-[#064E3B] to-[#0D9488] border-2 border-[#34D399] shadow-[0_12px_26px_rgba(13,148,136,0.22)] hover:from-[#0C4A6E] hover:to-[#0284C7] hover:border-[#38BDF8] hover:shadow-[0_14px_30px_rgba(2,132,199,0.38)]',
-                  'bg-gradient-to-br from-[#0F172A] to-[#134E4A] border-2 border-[#14B8A6] shadow-[0_12px_26px_rgba(19,78,74,0.22)] hover:from-[#0C4A6E] hover:to-[#0284C7] hover:border-[#38BDF8] hover:shadow-[0_14px_30px_rgba(2,132,199,0.38)]',
-                ];
+            {/* 4-Column Grid of Deployment Cards */}
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              {DEPLOYMENT_LOCATIONS.map((loc) => {
                 return (
                   <button
                     key={loc.id}
                     type="button"
                     onClick={() => handleSelectDeploymentLocation(loc.label)}
-                    className={`rounded-2xl p-6 sm:p-7 flex flex-col items-center justify-between text-center cursor-pointer group hover:-translate-y-1.5 transition-all duration-300 ${deployBoxStyles[idx % deployBoxStyles.length]}`}
+                    className="group flex flex-col items-center justify-between rounded-2xl border border-[#213263]/10 bg-white/80 p-6 text-center shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#2563EB]/30 hover:shadow-md sm:p-7"
                   >
                     <div className="w-full py-2 group-hover:scale-105 transition-transform duration-300">
                       <DeploymentIllustration type={loc.id} />
                     </div>
 
                     <div className="mt-4">
-                      <h3 className="font-display text-base sm:text-lg font-semibold text-white group-hover:text-[#E0F2FE] transition-colors">
+                      <h3 className="font-display text-base font-semibold text-[#213263] transition-colors group-hover:text-[#2563EB] sm:text-lg">
                         {loc.label}
                       </h3>
                     </div>
@@ -514,7 +462,7 @@ export function App() {
         {/* =====================================================================
             7. INTERACTIVE CONSULTATION FORM ("Book a Free Consultation")
         ====================================================================== */}
-        <section id="consultation" className="relative z-10 py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <section id="consultation" className="relative z-10 bg-gradient-to-br from-[#EEF2FF] via-[#F5F8FF] to-white px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <ConsultationForm preselect={formPreselect} />
           </div>
@@ -524,7 +472,7 @@ export function App() {
       {/* =====================================================================
           8. FOOTER
       ====================================================================== */}
-      <footer className="relative z-10 border-t border-[#10B981]/30 bg-[#052E24] py-10 px-4 sm:px-6 lg:px-8">
+      <footer className="relative z-10 border-t border-[#2563EB]/30 bg-[#213263] py-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto flex flex-col items-center text-center space-y-3">
           <div>
             <a
@@ -533,11 +481,18 @@ export function App() {
                 e.preventDefault();
                 scrollToSection('home');
               }}
-              className="voltifi-nav-logo text-2xl sm:text-3xl tracking-[0.16em] inline-block"
+              className="inline-block h-9 w-32 overflow-hidden sm:h-10 sm:w-36"
             >
-              VOLTIFI
+              <img
+                src="/images/voltifi-logo.jpeg"
+                alt="VOLTIFI"
+                className="w-full h-full object-cover object-center"
+              />
             </a>
-            <p className="font-display text-xs tracking-[0.26em] text-white/80 uppercase mt-1">
+            <p className="mt-1 whitespace-nowrap font-sans text-[8.5px] tracking-[0.18em] text-white/90 md:text-[9.5px]">
+              LIMITED LIABILITY PARTNERSHIP.
+            </p>
+            <p className="mt-3 font-display text-xs tracking-[0.26em] text-white/80 uppercase">
               POWERING THE FUTURE
             </p>
           </div>
@@ -546,14 +501,14 @@ export function App() {
             Email:{' '}
             <a
               href="mailto:voltifi.ev@gmail.com"
-              className="text-white/90 hover:text-[#00E5FF] transition-colors"
+              className="text-white/90 hover:text-[#3B82F6] transition-colors"
             >
               voltifi.ev@gmail.com
             </a>{' '}
             | Phone No:{' '}
             <a
               href="tel:+919881012996"
-              className="text-white/90 hover:text-[#00E5FF] transition-colors"
+              className="text-white/90 hover:text-[#3B82F6] transition-colors"
             >
               +91 9881012996
             </a>{' '}
@@ -562,14 +517,14 @@ export function App() {
               href="https://www.voltifi.in"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/90 hover:text-[#00E5FF] transition-colors"
+              className="text-white/90 hover:text-[#3B82F6] transition-colors"
             >
               www.voltifi.in
             </a>
           </p>
 
           <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-[#94A3B8]">
-            <MapPin className="w-3.5 h-3.5 text-[#14B8A6]" />
+            <MapPin className="w-3.5 h-3.5 text-[#60A5FA]" />
             <span>Pune, Maharashtra</span>
           </p>
         </div>

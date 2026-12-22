@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 /**
  * Left Market Opportunity Card Graphic:
- * Glowing green-to-cyan rising bar graphs.
+ * Glowing navy-to-blue rising bar graphs.
  */
 export const RupeeTrendGraphic: React.FC = () => {
   const [hoveredBar, setHoveredBar] = useState<number | null>(null);
@@ -21,9 +21,9 @@ export const RupeeTrendGraphic: React.FC = () => {
   return (
     <div className="relative w-full h-36 sm:h-40 flex items-end justify-center pt-2 select-none">
       {hoveredBar !== null && (
-        <div className="absolute -top-2 right-2 z-20 px-2.5 py-1 rounded-md bg-[#0B111A]/95 border border-[#00E5FF]/50 text-xs font-mono-tech text-[#00E5FF] shadow-lg pointer-events-none">
+        <div className="absolute -top-2 right-2 z-20 px-2.5 py-1 rounded-md bg-white/95 border border-[#213263]/15 text-xs font-mono-tech text-[#2563EB] shadow-sm pointer-events-none">
           {bars[hoveredBar].label}:{' '}
-          <span className="text-white font-semibold">{bars[hoveredBar].val}</span>
+          <span className="text-[#213263] font-semibold">{bars[hoveredBar].val}</span>
         </div>
       )}
       <svg
@@ -34,14 +34,14 @@ export const RupeeTrendGraphic: React.FC = () => {
       >
         <defs>
           <linearGradient id="barCyanGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#00E5FF" />
-            <stop offset="50%" stopColor="#14B8A6" />
-            <stop offset="100%" stopColor="#10B981" stopOpacity="0.35" />
+            <stop offset="0%" stopColor="#3B82F6" />
+            <stop offset="50%" stopColor="#2563EB" />
+            <stop offset="100%" stopColor="#2563EB" stopOpacity="0.35" />
           </linearGradient>
           <linearGradient id="barActiveGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#E0FFFF" />
-            <stop offset="40%" stopColor="#00E5FF" />
-            <stop offset="100%" stopColor="#10B981" stopOpacity="0.6" />
+            <stop offset="0%" stopColor="#EEF2FF" />
+            <stop offset="40%" stopColor="#3B82F6" />
+            <stop offset="100%" stopColor="#2563EB" stopOpacity="0.6" />
           </linearGradient>
           <filter id="barNeonGlow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -55,7 +55,7 @@ export const RupeeTrendGraphic: React.FC = () => {
         {/* Subtle horizontal reference grid lines */}
         <line x1="12" y1="36" x2="346" y2="36" stroke="#94A3B8" strokeOpacity="0.1" strokeDasharray="3 3" />
         <line x1="12" y1="78" x2="346" y2="78" stroke="#94A3B8" strokeOpacity="0.1" strokeDasharray="3 3" />
-        <line x1="12" y1={baseLineY} x2="346" y2={baseLineY} stroke="#14B8A6" strokeOpacity="0.35" strokeWidth="1.5" />
+        <line x1="12" y1={baseLineY} x2="346" y2={baseLineY} stroke="#2563EB" strokeOpacity="0.35" strokeWidth="1.5" />
 
         {/* Glowing Bar Graphs */}
         {bars.map((bar, idx) => {
@@ -76,7 +76,7 @@ export const RupeeTrendGraphic: React.FC = () => {
                 height={bar.height}
                 rx="6"
                 fill={isHovered ? 'url(#barActiveGrad)' : 'url(#barCyanGrad)'}
-                stroke={isHovered ? '#FFFFFF' : '#00E5FF'}
+                stroke={isHovered ? '#FFFFFF' : '#3B82F6'}
                 strokeOpacity={isHovered ? '0.9' : '0.55'}
                 strokeWidth="1.2"
               />
@@ -86,7 +86,7 @@ export const RupeeTrendGraphic: React.FC = () => {
                 y1={y + 2}
                 x2={bar.x + bar.width - 5}
                 y2={y + 2}
-                stroke="#E0FFFF"
+                stroke="#EEF2FF"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeOpacity="0.8"
@@ -117,10 +117,10 @@ export const YoYGrowthChart: React.FC = () => {
     <div className="relative w-full h-36 sm:h-40 flex items-end justify-center pt-2 select-none">
       {hoveredIdx !== null && (
         <div
-          className="absolute -top-2 right-2 z-20 px-2.5 py-1 rounded-md bg-[#0B111A]/95 border border-[#10B981]/60 text-xs font-mono-tech text-[#10B981] shadow-lg pointer-events-none"
+          className="absolute -top-2 right-2 z-20 px-2.5 py-1 rounded-md bg-white/95 border border-[#213263]/15 text-xs font-mono-tech text-[#2563EB] shadow-sm pointer-events-none"
         >
           {milestones[hoveredIdx].year}:{' '}
-          <span className="text-white font-semibold">{milestones[hoveredIdx].val}</span>
+          <span className="text-[#213263] font-semibold">{milestones[hoveredIdx].val}</span>
         </div>
       )}
       <svg
@@ -131,14 +131,14 @@ export const YoYGrowthChart: React.FC = () => {
       >
         <defs>
           <linearGradient id="gaugeArcGrad" x1="15" y1="110" x2="125" y2="25" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#10B981" />
-            <stop offset="60%" stopColor="#14B8A6" />
-            <stop offset="100%" stopColor="#00E5FF" />
+            <stop offset="0%" stopColor="#2563EB" />
+            <stop offset="60%" stopColor="#2563EB" />
+            <stop offset="100%" stopColor="#3B82F6" />
           </linearGradient>
           <linearGradient id="splineAreaGrad" x1="250" y1="18" x2="250" y2="126" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#10B981" stopOpacity="0.4" />
-            <stop offset="65%" stopColor="#00E5FF" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#0B111A" stopOpacity="0.0" />
+            <stop offset="0%" stopColor="#2563EB" stopOpacity="0.4" />
+            <stop offset="65%" stopColor="#3B82F6" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.0" />
           </linearGradient>
           <filter id="dotGlow" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="3" result="blur" />
@@ -154,7 +154,7 @@ export const YoYGrowthChart: React.FC = () => {
           {/* Background track arc */}
           <path
             d="M 18 96 A 48 48 0 1 1 114 96"
-            stroke="#1E293B"
+            stroke="#DCE5FB"
             strokeWidth="10"
             strokeLinecap="round"
           />
@@ -171,7 +171,7 @@ export const YoYGrowthChart: React.FC = () => {
             cx="66"
             cy="74"
             r="32"
-            stroke="#14B8A6"
+            stroke="#2563EB"
             strokeOpacity="0.3"
             strokeWidth="1.5"
             strokeDasharray="3 3"
@@ -180,7 +180,7 @@ export const YoYGrowthChart: React.FC = () => {
             x="66"
             y="73"
             textAnchor="middle"
-            fill="#FFFFFF"
+            fill="#213263"
             fontSize="14"
             fontWeight="800"
             fontFamily="Outfit, sans-serif"
@@ -191,7 +191,7 @@ export const YoYGrowthChart: React.FC = () => {
             x="66"
             y="87"
             textAnchor="middle"
-            fill="#10B981"
+            fill="#2563EB"
             fontSize="9"
             fontWeight="600"
             fontFamily="JetBrains Mono, monospace"
@@ -201,7 +201,7 @@ export const YoYGrowthChart: React.FC = () => {
         </g>
 
         {/* Right Side: Smooth Exponential S-Curve + Stepped Impulse Bars */}
-        <line x1="145" y1="124" x2="365" y2="124" stroke="#14B8A6" strokeOpacity="0.35" strokeWidth="1.5" />
+        <line x1="145" y1="124" x2="365" y2="124" stroke="#2563EB" strokeOpacity="0.35" strokeWidth="1.5" />
 
         {/* Shaded area under smooth exponential curve */}
         <path
@@ -217,7 +217,7 @@ export const YoYGrowthChart: React.FC = () => {
             y1={pt.y}
             x2={pt.x}
             y2={124}
-            stroke="#00E5FF"
+            stroke="#3B82F6"
             strokeOpacity="0.3"
             strokeWidth="1.5"
             strokeDasharray="3 3"
@@ -236,7 +236,7 @@ export const YoYGrowthChart: React.FC = () => {
         {/* Upward arrow tip at 2030E peak */}
         <path
           d="M 341 21 L 353 19 L 350 31"
-          stroke="#00E5FF"
+          stroke="#3B82F6"
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -255,14 +255,14 @@ export const YoYGrowthChart: React.FC = () => {
               cx={pt.x}
               cy={pt.y}
               r={hoveredIdx === i ? '7' : '5'}
-              fill={i === 2 ? '#00E5FF' : '#10B981'}
+              fill={i === 2 ? '#3B82F6' : '#2563EB'}
             />
             <circle cx={pt.x} cy={pt.y} r="2.2" fill="#FFFFFF" />
             <text
               x={pt.x}
               y={pt.y - 10}
               textAnchor="middle"
-              fill="#CBD5E1"
+              fill="#475569"
               fontSize="9"
               fontFamily="JetBrains Mono, monospace"
             >
@@ -284,34 +284,34 @@ export const ProcessStepIcon: React.FC<{
 }> = ({ iconKey, active }) => {
   const badgeThemes: Record<string, { outer: string; inner: string; iconColor: string }> = {
     assessment: {
-      outer: 'bg-gradient-to-br from-[#052E24] to-[#047857] border-2 border-[#10B981] shadow-[0_8px_20px_rgba(5,150,105,0.3)]',
-      inner: 'border-[#34D399]/50 bg-[#052E24]',
-      iconColor: 'text-[#6EE7B7]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
+      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
+      iconColor: 'text-[#2563EB]',
     },
     plan: {
-      outer: 'bg-gradient-to-br from-[#083344] to-[#0D9488] border-2 border-[#2DD4BF] shadow-[0_8px_20px_rgba(13,148,136,0.3)]',
-      inner: 'border-[#5EEAD4]/50 bg-[#083344]',
-      iconColor: 'text-[#99F6E4]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
+      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
+      iconColor: 'text-[#2563EB]',
     },
     install: {
-      outer: 'bg-gradient-to-br from-[#064E3B] to-[#059669] border-2 border-[#34D399] shadow-[0_8px_20px_rgba(16,185,129,0.3)]',
-      inner: 'border-[#6EE7B7]/50 bg-[#064E3B]',
-      iconColor: 'text-[#A7F3D0]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
+      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
+      iconColor: 'text-[#2563EB]',
     },
     onboard: {
-      outer: 'bg-gradient-to-br from-[#0F172A] to-[#0F4C5C] border-2 border-[#14B8A6] shadow-[0_8px_20px_rgba(20,184,166,0.3)]',
-      inner: 'border-[#2DD4BF]/50 bg-[#0F172A]',
-      iconColor: 'text-[#5EEAD4]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
+      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
+      iconColor: 'text-[#2563EB]',
     },
     maintenance: {
-      outer: 'bg-gradient-to-br from-[#052E24] to-[#0D9488] border-2 border-[#10B981] shadow-[0_8px_20px_rgba(16,185,129,0.3)]',
-      inner: 'border-[#34D399]/50 bg-[#052E24]',
-      iconColor: 'text-[#6EE7B7]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
+      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
+      iconColor: 'text-[#2563EB]',
     },
     support: {
-      outer: 'bg-gradient-to-br from-[#083344] to-[#0E7490] border-2 border-[#22D3EE] shadow-[0_8px_20px_rgba(14,116,144,0.3)]',
-      inner: 'border-[#67E8F9]/50 bg-[#083344]',
-      iconColor: 'text-[#A5F3FC]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
+      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
+      iconColor: 'text-[#2563EB]',
     },
   };
 
@@ -378,7 +378,7 @@ export const ProcessStepIcon: React.FC<{
 
 /**
  * 4 Sleek Cohesive Cyan/Teal/Dark-Slate Deployment Location Illustrations
- * tailored to the Voltifi dark-mode color scheme:
+ * tailored to the VOLTIFI navy-and-blue color scheme:
  * 1. Office / Commercial ('Offices')
  * 2. Hotel / Parking Spaces ('Parking Spaces')
  * 3. Residential / Housing Societies ('Residential')
@@ -388,22 +388,22 @@ export const DeploymentIllustration: React.FC<{
   type: 'Offices' | 'Parking Spaces' | 'Residential' | 'Housing Societies';
 }> = ({ type }) => {
   if (type === 'Offices') {
-    // Office / Commercial: Sleek twin glass corporate towers in emerald green (turning cyan-blue on card hover)
+    // Office / Commercial: Sleek twin glass corporate towers in brand blue
     return (
       <svg
         viewBox="0 0 120 105"
-        className="w-24 h-24 mx-auto text-[#6EE7B7] group-hover:text-[#7DD3FC] transition-colors duration-300"
+        className="w-24 h-24 mx-auto text-[#60A5FA] group-hover:text-[#60A5FA] transition-colors duration-300"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
           <linearGradient id="offTowerMain" x1="60" y1="14" x2="60" y2="92" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#113329" />
-            <stop offset="100%" stopColor="#091D17" />
+            <stop offset="0%" stopColor="#213263" />
+            <stop offset="100%" stopColor="#152042" />
           </linearGradient>
           <linearGradient id="offTowerSide" x1="30" y1="34" x2="30" y2="92" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#0E2A22" />
-            <stop offset="100%" stopColor="#071612" />
+            <stop offset="0%" stopColor="#152042" />
+            <stop offset="100%" stopColor="#152042" />
           </linearGradient>
         </defs>
 
@@ -418,7 +418,7 @@ export const DeploymentIllustration: React.FC<{
         {/* Main central glass office tower */}
         <rect x="36" y="16" width="48" height="76" rx="3" fill="url(#offTowerMain)" stroke="currentColor" strokeWidth="2.2" />
         {/* Rooftop crown & glowing LED trim */}
-        <rect x="45" y="10" width="30" height="6" rx="1.5" fill="#0D2820" stroke="currentColor" strokeWidth="1.6" />
+        <rect x="45" y="10" width="30" height="6" rx="1.5" fill="#152042" stroke="currentColor" strokeWidth="1.6" />
         <line x1="40" y1="20" x2="80" y2="20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
 
         {/* Central tower architectural window grid */}
@@ -448,7 +448,7 @@ export const DeploymentIllustration: React.FC<{
         ))}
 
         {/* Corporate lobby entrance with canopy */}
-        <rect x="50" y="76" width="20" height="16" rx="1.5" fill="#071712" stroke="currentColor" strokeWidth="1.6" />
+        <rect x="50" y="76" width="20" height="16" rx="1.5" fill="#152042" stroke="currentColor" strokeWidth="1.6" />
         <line x1="47" y1="76" x2="73" y2="76" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
         <line x1="60" y1="76" x2="60" y2="92" stroke="currentColor" strokeWidth="1.4" />
 
@@ -459,18 +459,18 @@ export const DeploymentIllustration: React.FC<{
   }
 
   if (type === 'Parking Spaces') {
-    // Hotel / Parking Spaces: Emerald-green hospitality canopy, 'P' badge, EV charger & electric sedan
+    // Hotel / Parking Spaces: Brand-blue hospitality canopy, 'P' badge, EV charger & electric sedan
     return (
       <svg
         viewBox="0 0 120 105"
-        className="w-24 h-24 mx-auto text-[#6EE7B7] group-hover:text-[#7DD3FC] transition-colors duration-300"
+        className="w-24 h-24 mx-auto text-[#60A5FA] group-hover:text-[#60A5FA] transition-colors duration-300"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
           <linearGradient id="evCarBody" x1="34" y1="50" x2="100" y2="84" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#12352B" />
-            <stop offset="100%" stopColor="#091D17" />
+            <stop offset="0%" stopColor="#213263" />
+            <stop offset="100%" stopColor="#152042" />
           </linearGradient>
         </defs>
 
@@ -486,7 +486,7 @@ export const DeploymentIllustration: React.FC<{
         <line x1="28" y1="14" x2="88" y2="14" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
 
         {/* Glowing 'P' Hospitality Parking Badge */}
-        <rect x="28" y="21" width="22" height="22" rx="4" fill="#0B241D" stroke="currentColor" strokeWidth="2" />
+        <rect x="28" y="21" width="22" height="22" rx="4" fill="#152042" stroke="currentColor" strokeWidth="2" />
         <text
           x="39"
           y="37"
@@ -500,7 +500,7 @@ export const DeploymentIllustration: React.FC<{
         </text>
 
         {/* EV Charger Pedestal beside the car */}
-        <rect x="16" y="54" width="10" height="38" rx="2" fill="#0B221B" stroke="currentColor" strokeWidth="1.6" />
+        <rect x="16" y="54" width="10" height="38" rx="2" fill="#152042" stroke="currentColor" strokeWidth="1.6" />
         <rect x="18.5" y="59" width="5" height="7" rx="1" fill="currentColor" />
         <path d="M26 70 C31 70 32 66 36 66" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
 
@@ -509,7 +509,7 @@ export const DeploymentIllustration: React.FC<{
           {/* Cabin */}
           <path
             d="M36 62 L46 47 H77 L88 62 Z"
-            fill="#0E2B22"
+            fill="#152042"
             stroke="currentColor"
             strokeWidth="1.8"
             strokeLinejoin="round"
@@ -525,9 +525,9 @@ export const DeploymentIllustration: React.FC<{
           <rect x="29" y="65" width="4" height="4" rx="1.5" fill="currentColor" />
 
           {/* Wheels */}
-          <circle cx="44" cy="80" r="8" fill="#071510" stroke="currentColor" strokeWidth="2" />
+          <circle cx="44" cy="80" r="8" fill="#152042" stroke="currentColor" strokeWidth="2" />
           <circle cx="44" cy="80" r="3" fill="currentColor" />
-          <circle cx="79" cy="80" r="8" fill="#071510" stroke="currentColor" strokeWidth="2" />
+          <circle cx="79" cy="80" r="8" fill="#152042" stroke="currentColor" strokeWidth="2" />
           <circle cx="79" cy="80" r="3" fill="currentColor" />
         </g>
 
@@ -538,18 +538,18 @@ export const DeploymentIllustration: React.FC<{
   }
 
   if (type === 'Residential') {
-    // Residential / Housing Societies: Emerald-green society tower + modern home villa with wallbox charger
+    // Residential / Housing Societies: Brand-blue society tower + modern home villa with wallbox charger
     return (
       <svg
         viewBox="0 0 120 105"
-        className="w-24 h-24 mx-auto text-[#6EE7B7] group-hover:text-[#7DD3FC] transition-colors duration-300"
+        className="w-24 h-24 mx-auto text-[#60A5FA] group-hover:text-[#60A5FA] transition-colors duration-300"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <ellipse cx="60" cy="92" rx="46" ry="5" fill="currentColor" fillOpacity="0.18" />
 
         {/* Background Housing Society Tower (Left) */}
-        <rect x="18" y="20" width="34" height="72" rx="2.5" fill="#0C241D" stroke="currentColor" strokeWidth="1.8" />
+        <rect x="18" y="20" width="34" height="72" rx="2.5" fill="#152042" stroke="currentColor" strokeWidth="1.8" />
         <line x1="22" y1="25" x2="48" y2="25" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         {[31, 43, 55, 67].map((y) =>
           [24, 37].map((x) => (
@@ -569,7 +569,7 @@ export const DeploymentIllustration: React.FC<{
         {/* Foreground Modern Residential Villa (Right) */}
         <path
           d="M48 54 L76 30 L104 54 V92 H48 V54 Z"
-          fill="#113026"
+          fill="#213263"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinejoin="round"
@@ -583,16 +583,16 @@ export const DeploymentIllustration: React.FC<{
           strokeLinejoin="round"
         />
         {/* Attic Skylight */}
-        <circle cx="76" cy="44" r="4.5" fill="#071510" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="76" cy="44" r="4.5" fill="#152042" stroke="currentColor" strokeWidth="1.8" />
         <circle cx="76" cy="44" r="2" fill="currentColor" />
 
         {/* Villa Door & Glowing Window */}
-        <rect x="57" y="68" width="13" height="24" rx="1.5" fill="#071712" stroke="currentColor" strokeWidth="1.6" />
+        <rect x="57" y="68" width="13" height="24" rx="1.5" fill="#152042" stroke="currentColor" strokeWidth="1.6" />
         <rect x="77" y="62" width="18" height="14" rx="2" fill="currentColor" fillOpacity="0.3" stroke="currentColor" strokeWidth="1.6" />
         <line x1="86" y1="62" x2="86" y2="76" stroke="currentColor" strokeWidth="1.2" />
 
         {/* Wall-mounted Home EV Charger Unit */}
-        <rect x="97" y="68" width="4.5" height="8" rx="1" fill="#071510" stroke="currentColor" strokeWidth="1.4" />
+        <rect x="97" y="68" width="4.5" height="8" rx="1" fill="#152042" stroke="currentColor" strokeWidth="1.4" />
         <circle cx="99.25" cy="71" r="1" fill="currentColor" />
 
         {/* Ground line */}
@@ -601,18 +601,18 @@ export const DeploymentIllustration: React.FC<{
     );
   }
 
-  // Highways ('Housing Societies' id): Emerald-green perspective expressway corridor with overhead gantry & fast-charge hub
+  // Highways ('Housing Societies' id): Brand-blue perspective expressway corridor with overhead gantry & fast-charge hub
   return (
     <svg
       viewBox="0 0 120 105"
-      className="w-24 h-24 mx-auto text-[#10B981] group-hover:text-[#00E5FF] transition-colors duration-300"
+      className="w-24 h-24 mx-auto text-[#2563EB] group-hover:text-[#3B82F6] transition-colors duration-300"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
         <linearGradient id="highwayRoad" x1="60" y1="36" x2="60" y2="92" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#081A14" />
-          <stop offset="100%" stopColor="#123329" />
+          <stop offset="0%" stopColor="#152042" />
+          <stop offset="100%" stopColor="#213263" />
         </linearGradient>
       </defs>
 
@@ -645,7 +645,7 @@ export const DeploymentIllustration: React.FC<{
 
       {/* Overhead Highway Gantry & EV Fast-Charge Signboard */}
       <path d="M26 54 V22 H94 V54" stroke="currentColor" strokeOpacity="0.65" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="35" y="15" width="50" height="15" rx="3" fill="#0B241D" stroke="currentColor" strokeWidth="1.8" />
+      <rect x="35" y="15" width="50" height="15" rx="3" fill="#152042" stroke="currentColor" strokeWidth="1.8" />
       {/* Lightning bolt & EV HUB text inside gantry sign */}
       <path d="M51 18.5 L47.5 23 H51 L49.5 27 L54 22 H50.5 L51 18.5 Z" fill="currentColor" />
       <text
@@ -661,7 +661,7 @@ export const DeploymentIllustration: React.FC<{
       </text>
 
       {/* Roadside DC Fast Charger Pedestal on Right Shoulder */}
-      <rect x="92" y="52" width="11" height="24" rx="2" fill="#0B241D" stroke="currentColor" strokeWidth="1.6" />
+      <rect x="92" y="52" width="11" height="24" rx="2" fill="#152042" stroke="currentColor" strokeWidth="1.6" />
       <line x1="94" y1="55" x2="101" y2="55" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       <rect x="95" y="59" width="5" height="6" rx="1" fill="currentColor" fillOpacity="0.8" />
 

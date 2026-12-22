@@ -141,23 +141,23 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
   return (
     <div className="w-full max-w-[560px] mx-auto">
       <div className="consultation-shell rounded-[28px] p-6 sm:p-9 relative overflow-hidden">
-        {/* Subtle top cyan ambient light */}
+        {/* Subtle top blue ambient light */}
         <div
           className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 rounded-full pointer-events-none"
           style={{
-            background: 'radial-gradient(circle, rgba(0,229,255,0.16) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%)',
           }}
         />
 
         {/* Centered Title */}
-        <h3 className="relative z-10 font-display text-2xl sm:text-[28px] font-semibold text-white text-center tracking-tight mb-6">
+        <h3 className="relative z-10 mb-6 text-center font-display text-2xl font-semibold tracking-tight text-[#213263] sm:text-[28px]">
           Book a Free Consultation
         </h3>
 
         {!submitted && (preselect?.chargerType || preselect?.propertyType) && (
-          <div className="relative z-10 mb-4 px-4 py-2 rounded-full bg-[#0F4C5C]/40 border border-[#14B8A6]/40 text-xs text-center text-[#00E5FF]">
+          <div className="relative z-10 mb-4 rounded-full border border-[#2563EB]/20 bg-[#EEF2FF] px-4 py-2 text-center text-xs text-[#2563EB]">
             Selected Interest:{' '}
-            <span className="text-white font-semibold">
+            <span className="font-semibold text-[#213263]">
               {[preselect.chargerType, preselect.propertyType].filter(Boolean).join(' • ')}
             </span>
           </div>
@@ -169,7 +169,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
             {/* Row 1 (2 columns): First Name* and Last Name* */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <label className="capsule-input-wrap rounded-full px-5 py-2.5 block cursor-text">
-                <span className="block text-[11px] font-medium text-[#94A3B8] leading-tight">
+                <span className="block text-[11px] font-medium leading-tight text-[#64748B]">
                   First Name*
                 </span>
                 <input
@@ -177,13 +177,13 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="eg. John"
-                  className="w-full bg-transparent text-sm text-white placeholder-[#CBD5E1]/75 focus:outline-none mt-0.5"
+                  className="mt-0.5 w-full bg-transparent text-sm text-[#0F172A] placeholder-[#64748B]/75 focus:outline-none"
                   required
                 />
               </label>
 
               <label className="capsule-input-wrap rounded-full px-5 py-2.5 block cursor-text">
-                <span className="block text-[11px] font-medium text-[#94A3B8] leading-tight">
+                <span className="block text-[11px] font-medium leading-tight text-[#64748B]">
                   Last Name*
                 </span>
                 <input
@@ -191,7 +191,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="eg. Doe"
-                  className="w-full bg-transparent text-sm text-white placeholder-[#CBD5E1]/75 focus:outline-none mt-0.5"
+                  className="mt-0.5 w-full bg-transparent text-sm text-[#0F172A] placeholder-[#64748B]/75 focus:outline-none"
                   required
                 />
               </label>
@@ -199,7 +199,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
 
             {/* Row 2 (Full width): Email* */}
             <label className="capsule-input-wrap rounded-full px-5 py-2.5 block cursor-text">
-              <span className="block text-[11px] font-medium text-[#94A3B8] leading-tight">
+              <span className="block text-[11px] font-medium leading-tight text-[#64748B]">
                 Email*
               </span>
               <input
@@ -207,14 +207,14 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="eg. example@gmail.com"
-                className="w-full bg-transparent text-sm text-white placeholder-[#CBD5E1]/75 focus:outline-none mt-0.5"
+                className="mt-0.5 w-full bg-transparent text-sm text-[#0F172A] placeholder-[#64748B]/75 focus:outline-none"
                 required
               />
             </label>
 
             {/* Row 3 (Full width): Mobile Number* */}
             <label className="capsule-input-wrap rounded-full px-5 py-2.5 block cursor-text">
-              <span className="block text-[11px] font-medium text-[#94A3B8] leading-tight">
+              <span className="block text-[11px] font-medium leading-tight text-[#64748B]">
                 Mobile Number*
               </span>
               <input
@@ -222,7 +222,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value)}
                 placeholder="91 9876543210"
-                className="w-full bg-transparent text-sm text-white placeholder-[#CBD5E1]/75 focus:outline-none mt-0.5"
+                className="mt-0.5 w-full bg-transparent text-sm text-[#0F172A] placeholder-[#64748B]/75 focus:outline-none"
                 required
               />
             </label>
@@ -230,7 +230,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
             {/* Row 4 (2 columns): City* and State* dropdown */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <label className="capsule-input-wrap rounded-full px-5 py-2.5 block cursor-text">
-                <span className="block text-[11px] font-medium text-[#94A3B8] leading-tight">
+                <span className="block text-[11px] font-medium leading-tight text-[#64748B]">
                   City*
                 </span>
                 <input
@@ -238,13 +238,13 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="Eg. Mumbai"
-                  className="w-full bg-transparent text-sm text-white placeholder-[#CBD5E1]/75 focus:outline-none mt-0.5"
+                  className="mt-0.5 w-full bg-transparent text-sm text-[#0F172A] placeholder-[#64748B]/75 focus:outline-none"
                   required
                 />
               </label>
 
               <label className="capsule-input-wrap rounded-full px-5 py-2.5 block relative cursor-pointer">
-                <span className="block text-[11px] font-medium text-[#94A3B8] leading-tight">
+                <span className="block text-[11px] font-medium leading-tight text-[#64748B]">
                   State*
                 </span>
                 <div className="relative flex items-center">
@@ -252,19 +252,19 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
                     value={stateVal}
                     onChange={(e) => setStateVal(e.target.value)}
                     aria-label="State"
-                    className="w-full bg-transparent text-sm text-white focus:outline-none mt-0.5 appearance-none pr-6 cursor-pointer"
+                    className="mt-0.5 w-full appearance-none bg-transparent pr-6 text-sm text-[#0F172A] focus:outline-none cursor-pointer"
                     required
                   >
-                    <option value="" className="bg-[#121C29] text-slate-300">
+                    <option value="" className="bg-white text-slate-600">
                       Enter your state
                     </option>
                     {INDIAN_STATES.map((st) => (
-                      <option key={st} value={st} className="bg-[#121C29] text-white">
+                      <option key={st} value={st} className="bg-white text-slate-900">
                         {st}
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="w-4 h-4 text-[#94A3B8] absolute right-0 pointer-events-none" />
+                  <ChevronDown className="absolute right-0 pointer-events-none w-4 h-4 text-[#64748B]" />
                 </div>
               </label>
             </div>
@@ -272,7 +272,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
             {/* Row 5 (Half width): PinCode* */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <label className="capsule-input-wrap rounded-full px-5 py-2.5 block cursor-text">
-                <span className="block text-[11px] font-medium text-[#94A3B8] leading-tight">
+                <span className="block text-[11px] font-medium leading-tight text-[#64748B]">
                   PinCode*
                 </span>
                 <input
@@ -281,18 +281,18 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
                   onChange={(e) => setPinCode(e.target.value)}
                   placeholder="400097"
                   maxLength={6}
-                  className="w-full bg-transparent text-sm text-white placeholder-[#CBD5E1]/75 focus:outline-none mt-0.5"
+                  className="mt-0.5 w-full bg-transparent text-sm text-[#0F172A] placeholder-[#64748B]/75 focus:outline-none"
                   required
                 />
               </label>
             </div>
 
-            {/* Radio group: Proceed as* with Business (default in glowing cyan) and Individual */}
+            {/* Radio group: Proceed as* with Business selected by default and Individual */}
             <div className="pt-2 pb-1 px-1">
-              <span className="block text-sm font-medium text-white mb-2.5">
+              <span className="mb-2.5 block text-sm font-medium text-[#213263]">
                 Proceed as*
               </span>
-              <div className="flex items-center gap-6">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 {(['Business', 'Individual'] as const).map((option) => {
                   const selected = proceedAs === option;
                   return (
@@ -313,17 +313,17 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
                       <span
                         className={`w-4 h-4 rounded-full flex items-center justify-center border transition-all ${
                           selected
-                            ? 'border-[#00E5FF] bg-[#00E5FF]/15 shadow-[0_0_10px_rgba(0,229,255,0.65)]'
-                            : 'border-slate-500 bg-transparent group-hover:border-slate-300'
+                            ? 'border-[#3B82F6] bg-[#3B82F6]/15 shadow-[0_0_10px_rgba(59,130,246,0.65)]'
+                            : 'border-slate-400 bg-transparent group-hover:border-[#2563EB]'
                         }`}
                       >
                         {selected && (
-                          <span className="w-2 h-2 rounded-full bg-[#00E5FF]" />
+                          <span className="w-2 h-2 rounded-full bg-[#3B82F6]" />
                         )}
                       </span>
                       <span
                         className={`text-sm transition-colors ${
-                          selected ? 'text-white font-medium' : 'text-[#94A3B8]'
+                          selected ? 'font-medium text-[#213263]' : 'text-[#64748B]'
                         }`}
                       >
                         {option}
@@ -334,12 +334,12 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
               </div>
             </div>
 
-            {/* Full-width rounded pill CTA button in glowing dark teal */}
+            {/* Full-width rounded pill primary CTA button */}
             <div className="pt-2">
               {errorMessage && (
                 <div
                   role="alert"
-                  className="mb-3 rounded-2xl bg-[#0B111A]/90 border border-[#14B8A6]/40 p-3.5 text-sm text-[#CBD5E1]"
+                  className="mb-3 rounded-2xl border border-[#2563EB]/20 bg-[#EEF2FF] p-3.5 text-sm text-[#334155]"
                 >
                   {errorMessage}
                 </div>
@@ -347,7 +347,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-glow-teal w-full py-3.5 rounded-full text-white font-display font-semibold text-base tracking-wide cursor-pointer"
+                className="w-full rounded-full border border-[#213263]/20 bg-white py-3.5 font-display text-base font-semibold tracking-wide text-[#213263] transition-colors hover:bg-[#EEF2FF] cursor-pointer"
               >
                 {isSubmitting ? 'Submitting...' : 'Submit'}
               </button>
@@ -358,36 +358,36 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
         {/* CONFIRMATION STATE */}
         {submitted && (
           <div className="text-center py-4 space-y-4 relative z-10">
-            <div className="w-16 h-16 rounded-full bg-[#10B981]/20 border-2 border-[#10B981] flex items-center justify-center mx-auto shadow-[0_0_24px_rgba(16,185,129,0.4)]">
-              <Check className="w-8 h-8 text-[#10B981]" />
+            <div className="w-16 h-16 rounded-full bg-[#2563EB]/20 border-2 border-[#2563EB] flex items-center justify-center mx-auto shadow-[0_0_24px_rgba(37,99,235,0.4)]">
+              <Check className="w-8 h-8 text-[#2563EB]" />
             </div>
 
             <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-[#00E5FF]/15 border border-[#00E5FF]/40 text-xs font-mono-tech text-[#00E5FF] mb-2">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/40 text-xs font-mono-tech text-[#3B82F6] mb-2">
                 Booking ID: {referenceId}
               </span>
-              <h4 className="font-display text-xl font-bold text-white">
+              <h4 className="font-display text-xl font-bold text-[#213263]">
                 Consultation Request Confirmed!
               </h4>
-              <p className="text-sm text-[#94A3B8] mt-1 max-w-md mx-auto">
+              <p className="mx-auto mt-1 max-w-md text-sm text-[#475569]">
                 Thank you,{' '}
-                <span className="text-white font-medium">
+                <span className="font-medium text-[#213263]">
                   {submittedDetails?.firstName} {submittedDetails?.lastName}
                 </span>
                 . Our EV Infrastructure Specialist for{' '}
-                <span className="text-[#14B8A6] font-medium">{submittedDetails?.city || 'Mumbai'}</span> will contact you
+                <span className="font-medium text-[#2563EB]">{submittedDetails?.city || 'Mumbai'}</span> will contact you
                 within 4 business hours to schedule your Free Site Assessment.
               </p>
             </div>
 
-            <div className="rounded-2xl bg-[#0B111A]/90 border border-white/10 p-3.5 text-xs text-left grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#213263]/10 bg-[#F5F8FF] p-3.5 text-left text-xs">
               <div>
-                <span className="text-[#94A3B8] block">Applicant Type</span>
-                <span className="text-white font-semibold">{submittedDetails?.proceedAs} Partner</span>
+                <span className="block text-[#64748B]">Applicant Type</span>
+                <span className="font-semibold text-[#213263]">{submittedDetails?.proceedAs} Partner</span>
               </div>
               <div>
-                <span className="text-[#94A3B8] block">Location</span>
-                <span className="text-white font-semibold">
+                <span className="block text-[#64748B]">Location</span>
+                <span className="font-semibold text-[#213263]">
                   {submittedDetails?.city || 'Mumbai'}, {submittedDetails?.stateVal || 'Maharashtra'} ({submittedDetails?.pinCode || '400097'})
                 </span>
               </div>
@@ -396,7 +396,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
             <button
               type="button"
               onClick={handleReset}
-              className="btn-glow-teal px-8 py-3 rounded-full text-sm font-semibold text-white cursor-pointer"
+              className="btn-primary-glow px-8 py-3 rounded-full text-sm font-semibold text-white cursor-pointer"
             >
               Book Another Site Consultation
             </button>
