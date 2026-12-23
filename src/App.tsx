@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   PRODUCTS_DATA,
   PROCESS_STEPS,
@@ -8,19 +8,92 @@ import {
 import {
   RupeeTrendGraphic,
   YoYGrowthChart,
-  ProcessStepIcon,
-  DeploymentIllustration,
 } from './components/DeployIllustrations';
 import { ConsultationForm, ConsultationPreselect } from './components/ConsultationForm';
 import { ProductSpecModal } from './components/Modals';
 import { Menu, X, ArrowUpRight, MapPin } from 'lucide-react';
 
+const PROCESS_STEP_IMAGES = {
+  assessment: '/images/step-assessment.png',
+  plan: '/images/step-plan.png',
+  install: '/images/step-install.png',
+  onboard: '/images/step-onboarding.png',
+  maintenance: '/images/step-maintenance.png',
+  support: '/images/step-support.png',
+};
+
+const PROCESS_ANIMATION_TIMINGS = {
+  STEP_DURATION_MS: 1100,
+  STEP_STAGGER_MS: 850,
+  CONNECTOR_DURATION_MS: 700,
+  CONNECTOR_SWEEP_DURATION_MS: 4600,
+  CONNECTOR_START_DELAY_MS: 350,
+  EASING: 'cubic-bezier(0.33, 1, 0.68, 1)',
+} as const;
+
 export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedProductModal, setSelectedProductModal] = useState<ProductItem | null>(null);
-  const [activeProcessStep, setActiveProcessStep] = useState<number | null>(null);
   const [formPreselect, setFormPreselect] = useState<ConsultationPreselect | undefined>(undefined);
   const heroVisualRef = useRef<HTMLImageElement>(null);
+  const opportunityCardsRef = useRef<HTMLDivElement>(null);
+  const processStepsRef = useRef<HTMLDivElement>(null);
+  const [opportunityChartsInView, setOpportunityChartsInView] = useState(false);
+  const [processStepsInView, setProcessStepsInView] = useState(false);
+
+  useEffect(() => {
+    const cardsRow = opportunityCardsRef.current;
+    if (!cardsRow) return;
+
+    if (!('IntersectionObserver' in window)) {
+      const frame = globalThis.requestAnimationFrame(() => setOpportunityChartsInView(true));
+      return () => globalThis.cancelAnimationFrame(frame);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.intersectionRatio > 0) {
+            setOpportunityChartsInView(true);
+          } else if (entry.boundingClientRect.top > 0) {
+            setOpportunityChartsInView(false);
+          }
+        });
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(cardsRow);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const stepsContainer = processStepsRef.current;
+    if (!stepsContainer) return;
+
+    if (!('IntersectionObserver' in window)) {
+      const frame = globalThis.requestAnimationFrame(() => setProcessStepsInView(true));
+      return () => globalThis.cancelAnimationFrame(frame);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.intersectionRatio > 0) {
+            setProcessStepsInView(true);
+          } else if (entry.boundingClientRect.top > 0) {
+            setProcessStepsInView(false);
+          }
+        });
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(stepsContainer);
+
+    return () => observer.disconnect();
+  }, []);
 
   const prefersReducedMotion = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -314,7 +387,7 @@ export function App() {
             </div>
 
             {/* Two side-by-side opportunity cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl relative">
+            <div ref={opportunityCardsRef} className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl relative">
               {/* Left Card: ₹10,000+cr */}
               <div
                 tabIndex={0}
@@ -329,7 +402,7 @@ export function App() {
                   </p>
                 </div>
 
-                <RupeeTrendGraphic />
+                <RupeeTrendGraphic inView={opportunityChartsInView} />
               </div>
 
               {/* Right Card: 24.8% YoY */}
@@ -346,7 +419,7 @@ export function App() {
                   </p>
                 </div>
 
-                <YoYGrowthChart />
+                <YoYGrowthChart inView={opportunityChartsInView} />
               </div>
               <p className="absolute left-0 right-0 top-full mt-2 text-right text-xs text-slate-500">
                 *Growth figures may vary from year to year.
@@ -377,34 +450,23 @@ export function App() {
                   type="button"
                   onClick={() => setSelectedProductModal(product)}
                   aria-label={`${product.title} Specs`}
-                  className="group relative min-w-0 cursor-pointer text-center"
+                  className="group flex min-w-0 cursor-pointer flex-col items-center text-center"
                 >
-                  <span className="relative block">
+                  <span className="flex h-64 w-full items-end justify-center overflow-visible sm:h-72 md:h-80">
                     <img
                       src={product.image}
                       alt={product.title}
-                      className="mx-auto h-[340px] w-full object-contain transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-105 drop-shadow-[0_20px_28px_rgba(33,50,99,0.16)] md:h-[400px]"
+                      className="max-h-full max-w-full w-auto object-contain transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-105 drop-shadow-[0_20px_28px_rgba(33,50,99,0.16)]"
                     />
-                    <span className="pointer-events-none absolute inset-3 hidden flex-col items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 md:flex">
-                      <span className="rounded-full bg-white/85 px-4 py-1.5 font-display text-xl font-bold text-[#213263] backdrop-blur-sm sm:text-2xl">
-                        {product.title}
-                      </span>
-                      <span className="mt-2 max-w-[250px] rounded-full bg-white/85 px-4 py-1.5 text-sm leading-snug text-[#475569] backdrop-blur-sm">
-                        {product.shortDesc}
-                      </span>
-                      <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-[#213263] backdrop-blur-sm">
-                        Specs <ArrowUpRight className="h-3 w-3" />
-                      </span>
-                    </span>
                   </span>
-                  <span className="mt-3 flex flex-col items-center md:hidden">
-                    <span className="font-display text-xl font-bold text-[#213263]">
+                  <span className="mt-5 flex min-h-[112px] w-full max-w-[260px] flex-col items-center gap-1.5 text-center transition-all duration-300 ease-out md:pointer-events-none md:-translate-y-2 md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100 motion-reduce:transform-none motion-reduce:transition-none">
+                    <span className="font-display text-lg font-bold tracking-tight text-[#152042]">
                       {product.title}
                     </span>
-                    <span className="mt-1 max-w-[280px] text-sm leading-snug text-[#475569]">
+                    <span className="text-sm leading-snug text-[#213263]/75">
                       {product.shortDesc}
                     </span>
-                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#213263]">
+                    <span className="mt-1 inline-flex items-center gap-1 rounded-full border border-[#213263]/20 bg-white px-3.5 py-1 text-xs font-semibold text-[#213263] transition-colors group-hover:border-[#213263] group-hover:bg-[#213263] group-hover:text-white">
                       Specs <ArrowUpRight className="h-3 w-3" />
                     </span>
                   </span>
@@ -417,7 +479,7 @@ export function App() {
         {/* =====================================================================
             5. PROCESS SECTION ("HOW IT WORKS")
         ====================================================================== */}
-        <section id="how-it-works" className="relative z-10 bg-[#F6F8FC] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+        <section id="how-it-works" className="relative z-10 overflow-x-clip bg-[#F6F8FC] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
           <div className="max-w-5xl mx-auto">
             {/* Centered Heading */}
             <div className="text-center mb-12 sm:mb-14">
@@ -432,7 +494,18 @@ export function App() {
               <div className="hidden lg:block absolute inset-x-0 top-0 h-28 pointer-events-none z-0">
                 <svg
                   viewBox="0 0 1000 120"
-                  className="w-full h-full overflow-visible"
+                  className={`process-connector-reveal w-full h-full overflow-visible ${
+                    processStepsInView ? 'process-connector-visible' : 'process-connector-hidden'
+                  }`}
+                  style={{
+                    clipPath: processStepsInView ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)',
+                    transitionProperty: 'clip-path',
+                    transitionDuration: `${PROCESS_ANIMATION_TIMINGS.CONNECTOR_SWEEP_DURATION_MS}ms`,
+                    transitionTimingFunction: 'linear',
+                    transitionDelay: processStepsInView
+                      ? `${PROCESS_ANIMATION_TIMINGS.CONNECTOR_START_DELAY_MS}ms`
+                      : '0ms',
+                  }}
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
@@ -454,7 +527,10 @@ export function App() {
               </div>
 
               {/* 6 Steps Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-4 relative z-10">
+              <div
+                ref={processStepsRef}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-4 relative z-10"
+              >
                 {PROCESS_STEPS.map((step, index) => {
                   // Match staggered wave height from reference mockup:
                   // Steps 2 & 5 sit slightly lower on desktop to create the wave rhythm
@@ -464,14 +540,22 @@ export function App() {
                   return (
                     <div
                       key={step.stepNumber}
-                      onMouseEnter={() => setActiveProcessStep(step.stepNumber)}
-                      onMouseLeave={() => setActiveProcessStep(null)}
-                      className={`group flex flex-col items-start sm:items-start ${staggerClass} transition-all duration-300`}
+                      className={`process-step-reveal group flex flex-col items-start sm:items-start ${staggerClass} ${
+                        processStepsInView ? 'process-step-visible' : 'process-step-hidden'
+                      }`}
+                      style={{
+                        transitionDuration: `${PROCESS_ANIMATION_TIMINGS.STEP_DURATION_MS}ms`,
+                        transitionTimingFunction: PROCESS_ANIMATION_TIMINGS.EASING,
+                        transitionDelay: processStepsInView
+                          ? `${index * PROCESS_ANIMATION_TIMINGS.STEP_STAGGER_MS}ms`
+                          : '0ms',
+                      }}
                     >
-                      <div className="mb-3.5 self-start">
-                        <ProcessStepIcon
-                          iconKey={step.iconKey}
-                          active={activeProcessStep === step.stepNumber}
+                      <div className="relative z-10 mb-3.5 flex h-20 w-20 items-center justify-center overflow-visible bg-[#F6F8FC] md:h-24 md:w-24">
+                        <img
+                          src={PROCESS_STEP_IMAGES[step.iconKey]}
+                          alt={step.title}
+                          className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(33,50,99,0.14)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-105"
                         />
                       </div>
 
@@ -510,13 +594,39 @@ export function App() {
                     key={loc.id}
                     type="button"
                     onClick={() => handleSelectDeploymentLocation(loc.label)}
-                    className="group flex flex-col items-center justify-between rounded-2xl border border-[#213263]/10 bg-white p-6 text-center text-[#152042] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#213263] hover:bg-[#F6F8FC] hover:shadow-[0_14px_30px_rgba(33,50,99,0.14)] sm:p-7"
+                    className="group flex h-full min-h-[18rem] flex-col overflow-hidden rounded-2xl border border-[#213263]/10 bg-white text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#213263] hover:bg-[#F6F8FC] hover:shadow-[0_14px_30px_rgba(33,50,99,0.14)]"
                   >
-                    <div className="w-full py-2 group-hover:scale-105 transition-transform duration-300">
-                      <DeploymentIllustration type={loc.id} />
-                    </div>
+                    {loc.id === 'Offices' ? (
+                      <div className="relative h-44 w-full overflow-hidden md:h-48">
+                        <img
+                          src="/images/office.jpeg"
+                          alt="Office / Commercial"
+                          className="h-full w-full object-cover object-[50%_20%] transition-transform duration-500 ease-out group-hover:scale-105"
+                        />
+                      </div>
+                    ) : (
+                      <div className="relative h-44 w-full overflow-hidden md:h-48">
+                        <img
+                          src={
+                            loc.id === 'Parking Spaces'
+                              ? '/images/deploy-parking.jpeg'
+                              : loc.id === 'Residential'
+                                ? '/images/deploy-residential.jpeg'
+                                : '/images/deploy-highway.jpeg'
+                          }
+                          alt={loc.label}
+                          className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${
+                            loc.id === 'Parking Spaces'
+                              ? 'object-[50%_70%]'
+                              : loc.id === 'Residential'
+                                ? 'object-[50%_46%]'
+                                : 'object-[50%_44%]'
+                          }`}
+                        />
+                      </div>
+                    )}
 
-                    <div className="mt-4">
+                    <div className="flex flex-1 items-center justify-center px-4 py-5 text-center">
                       <h3 className="font-display text-base font-semibold text-[#152042] transition-colors group-hover:text-[#213263] sm:text-lg">
                         {loc.label}
                       </h3>

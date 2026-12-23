@@ -4,7 +4,7 @@ import React, { useState } from 'react';
  * Left Market Opportunity Card Graphic:
  * Glowing navy-to-blue rising bar graphs.
  */
-export const RupeeTrendGraphic: React.FC = () => {
+export const RupeeTrendGraphic: React.FC<{ inView: boolean }> = ({ inView }) => {
   const [hoveredBar, setHoveredBar] = useState<number | null>(null);
   const [animatedBar, setAnimatedBar] = useState<number | null>(null);
 
@@ -67,47 +67,56 @@ export const RupeeTrendGraphic: React.FC = () => {
           return (
             <g
               key={bar.label}
-              className="reduce-motion-static cursor-pointer transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-[1.22] group-focus-within:scale-y-[1.22] hover:drop-shadow-[0_6px_12px_rgba(33,50,99,0.28)] motion-reduce:scale-100 motion-reduce:transform-none motion-reduce:transition-none"
+              className={`market-reveal ${inView ? 'market-reveal-visible' : 'market-reveal-hidden'}`}
               style={{
                 transformBox: 'fill-box',
                 transformOrigin: 'center bottom',
-                transitionDelay: `${idx * 45}ms`,
-                scale: animatedBar === idx ? '1 1.28' : undefined,
+                transitionDelay: `${idx * 200}ms`,
               }}
-              onMouseEnter={() => {
-                setHoveredBar(idx);
-                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                  setAnimatedBar(idx);
-                }
-              }}
-              onMouseLeave={() => {
-                setHoveredBar(null);
-                setAnimatedBar(null);
-              }}
-              filter="url(#barNeonGlow)"
             >
-              <rect
-                x={bar.x}
-                y={y}
-                width={bar.width}
-                height={bar.height}
-                rx="6"
-                fill={isHovered ? 'url(#barActiveGrad)' : 'url(#barCyanGrad)'}
-                stroke={isHovered ? '#FFFFFF' : '#2E4480'}
-                strokeOpacity={isHovered ? '0.9' : '0.65'}
-                strokeWidth="1.2"
-              />
-              {/* Glowing top cap highlight on each bar */}
-              <line
-                x1={bar.x + 5}
-                y1={y + 2}
-                x2={bar.x + bar.width - 5}
-                y2={y + 2}
-                stroke="#DCE3F0"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeOpacity="0.8"
-              />
+              <g
+                className="reduce-motion-static cursor-pointer transition-transform duration-[400ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-[1.22] group-focus-within:scale-y-[1.22] hover:drop-shadow-[0_6px_12px_rgba(33,50,99,0.28)] motion-reduce:scale-100 motion-reduce:transform-none motion-reduce:transition-none"
+                style={{
+                  transformBox: 'fill-box',
+                  transformOrigin: 'center bottom',
+                  transitionDelay: `${idx * 45}ms`,
+                  scale: animatedBar === idx ? '1 1.28' : undefined,
+                }}
+                onMouseEnter={() => {
+                  setHoveredBar(idx);
+                  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    setAnimatedBar(idx);
+                  }
+                }}
+                onMouseLeave={() => {
+                  setHoveredBar(null);
+                  setAnimatedBar(null);
+                }}
+                filter="url(#barNeonGlow)"
+              >
+                <rect
+                  x={bar.x}
+                  y={y}
+                  width={bar.width}
+                  height={bar.height}
+                  rx="6"
+                  fill={isHovered ? 'url(#barActiveGrad)' : 'url(#barCyanGrad)'}
+                  stroke={isHovered ? '#FFFFFF' : '#2E4480'}
+                  strokeOpacity={isHovered ? '0.9' : '0.65'}
+                  strokeWidth="1.2"
+                />
+                {/* Glowing top cap highlight on each bar */}
+                <line
+                  x1={bar.x + 5}
+                  y1={y + 2}
+                  x2={bar.x + bar.width - 5}
+                  y2={y + 2}
+                  stroke="#DCE3F0"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeOpacity="0.8"
+                />
+              </g>
             </g>
           );
         })}
@@ -120,7 +129,7 @@ export const RupeeTrendGraphic: React.FC = () => {
  * Right Market Opportunity Card Graphic:
  * Glowing Radial Arc Gauge + Exponential S-Curve Trajectory Chart for 19.2% YoY Growth.
  */
-export const YoYGrowthChart: React.FC = () => {
+export const YoYGrowthChart: React.FC<{ inView: boolean }> = ({ inView }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const milestones = [
@@ -181,7 +190,9 @@ export const YoYGrowthChart: React.FC = () => {
             strokeWidth="10"
             strokeLinecap="round"
             filter="url(#dotGlow)"
-            className="transition-[filter] duration-500 group-hover:drop-shadow-[0_0_8px_rgba(33,50,99,0.28)] group-focus-within:drop-shadow-[0_0_8px_rgba(33,50,99,0.28)] motion-reduce:transition-none"
+            pathLength={1}
+            className="market-gauge-arc transition-[filter] duration-[400ms] group-hover:drop-shadow-[0_0_8px_rgba(33,50,99,0.28)] group-focus-within:drop-shadow-[0_0_8px_rgba(33,50,99,0.28)] motion-reduce:transition-none"
+            style={{ strokeDasharray: 1, strokeDashoffset: inView ? 0 : 1 }}
           />
           {/* Inner dashed ring */}
           <circle
@@ -222,67 +233,83 @@ export const YoYGrowthChart: React.FC = () => {
 
         {/* Shaded area under smooth exponential curve */}
         <g
-          className="reduce-motion-static transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-[1.12] group-focus-within:scale-y-[1.12] motion-reduce:scale-100 motion-reduce:transform-none motion-reduce:transition-none"
-          style={{ transformBox: 'fill-box', transformOrigin: 'center bottom' }}
+          className={`market-reveal market-area-reveal ${inView ? 'market-reveal-visible' : 'market-reveal-hidden'}`}
+          style={{
+            transformBox: 'fill-box',
+            transformOrigin: 'center bottom',
+          }}
         >
-          <path
-            d="M 155 112 C 190 108, 235 88, 280 64 C 315 45, 335 32, 352 20 L 352 124 L 155 124 Z"
-            fill="url(#splineAreaGrad)"
-          />
-
-          {/* Vertical stem lines from baseline to curve points */}
-          {milestones.map((pt, i) => (
-            <line
-              key={`stem-${i}`}
-              x1={pt.x}
-              y1={pt.y}
-              x2={pt.x}
-              y2={124}
-              stroke="#2E4480"
-              strokeOpacity="0.3"
-              strokeWidth="1.5"
-              strokeDasharray="3 3"
+          <g
+            className="reduce-motion-static transition-transform duration-[400ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-[1.12] group-focus-within:scale-y-[1.12] motion-reduce:scale-100 motion-reduce:transform-none motion-reduce:transition-none"
+            style={{ transformBox: 'fill-box', transformOrigin: 'center bottom' }}
+          >
+            <path
+              d="M 155 112 C 190 108, 235 88, 280 64 C 315 45, 335 32, 352 20 L 352 124 L 155 124 Z"
+              fill="url(#splineAreaGrad)"
             />
-          ))}
 
-          {/* Smooth Exponential Growth Curve */}
-          <path
-            d="M 155 112 C 190 108, 235 88, 280 64 C 315 45, 335 32, 352 20"
-            stroke="url(#gaugeArcGrad)"
-            strokeWidth="4"
-            strokeLinecap="round"
-            filter="url(#dotGlow)"
-          />
-
-          {/* Upward arrow tip at 2030E peak */}
-          <path
-            d="M 341 21 L 353 19 L 350 31"
-            stroke="#2E4480"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-
-          {/* Interactive Milestone Nodes */}
-          {milestones.map((pt, i) => (
-            <g
-              key={`ms-${i}`}
-              filter="url(#dotGlow)"
-              className="cursor-pointer"
-              onMouseEnter={() => setHoveredIdx(i)}
-              onMouseLeave={() => setHoveredIdx(null)}
-            >
-              <circle
-                cx={pt.x}
-                cy={pt.y}
-                r={hoveredIdx === i ? '7' : '5'}
-                fill={i === 2 ? '#2E4480' : '#213263'}
-                stroke="#152042"
-                strokeWidth="1.2"
+            {/* Vertical stem lines from baseline to curve points */}
+            {milestones.map((pt, i) => (
+              <line
+                key={`stem-${i}`}
+                x1={pt.x}
+                y1={pt.y}
+                x2={pt.x}
+                y2={124}
+                stroke="#2E4480"
+                strokeOpacity="0.3"
+                strokeWidth="1.5"
+                strokeDasharray="3 3"
               />
-              <circle cx={pt.x} cy={pt.y} r="2.2" fill="#FFFFFF" />
-            </g>
-          ))}
+            ))}
+
+            {/* Smooth Exponential Growth Curve */}
+            <path
+              d="M 155 112 C 190 108, 235 88, 280 64 C 315 45, 335 32, 352 20"
+              stroke="url(#gaugeArcGrad)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              filter="url(#dotGlow)"
+              pathLength={1}
+              className="market-line-draw"
+              style={{ strokeDasharray: 1, strokeDashoffset: inView ? 0 : 1 }}
+            />
+
+            {/* Upward arrow tip at 2030E peak */}
+            <path
+              d="M 341 21 L 353 19 L 350 31"
+              stroke="#2E4480"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+
+            {/* Interactive Milestone Nodes */}
+            {milestones.map((pt, i) => (
+              <g
+                key={`ms-${i}`}
+                filter="url(#dotGlow)"
+                className={`market-point-reveal ${inView ? 'market-reveal-visible' : 'market-reveal-hidden'} cursor-pointer`}
+                style={{
+                  transformBox: 'fill-box',
+                  transformOrigin: 'center',
+                  transitionDelay: `${[200, 850, 1550, 2200][i]}ms`,
+                }}
+                onMouseEnter={() => setHoveredIdx(i)}
+                onMouseLeave={() => setHoveredIdx(null)}
+              >
+                <circle
+                  cx={pt.x}
+                  cy={pt.y}
+                  r={hoveredIdx === i ? '7' : '5'}
+                  fill={i === 2 ? '#2E4480' : '#213263'}
+                  stroke="#152042"
+                  strokeWidth="1.2"
+                />
+                <circle cx={pt.x} cy={pt.y} r="2.2" fill="#FFFFFF" />
+              </g>
+            ))}
+          </g>
         </g>
         {milestones.map((pt, i) => (
           <text
@@ -294,6 +321,12 @@ export const YoYGrowthChart: React.FC = () => {
             fontSize="9"
             fontFamily="JetBrains Mono, monospace"
             pointerEvents="none"
+            className={`market-point-reveal ${inView ? 'market-reveal-visible' : 'market-reveal-hidden'}`}
+            style={{
+              transformBox: 'fill-box',
+              transformOrigin: 'center',
+              transitionDelay: `${[200, 850, 1550, 2200][i]}ms`,
+            }}
           >
             {pt.year}
           </text>
