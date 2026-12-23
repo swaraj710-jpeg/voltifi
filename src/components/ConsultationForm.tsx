@@ -145,7 +145,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
         <div
           className="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-40 rounded-full pointer-events-none"
           style={{
-            background: 'radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(46,68,128,0.1) 0%, transparent 70%)',
           }}
         />
 
@@ -155,7 +155,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
         </h3>
 
         {!submitted && (preselect?.chargerType || preselect?.propertyType) && (
-          <div className="relative z-10 mb-4 rounded-full border border-[#2563EB]/20 bg-[#EEF2FF] px-4 py-2 text-center text-xs text-[#2563EB]">
+          <div className="relative z-10 mb-4 rounded-full border border-[#213263]/20 bg-[#EEF1F7] px-4 py-2 text-center text-xs text-[#213263]">
             Selected Interest:{' '}
             <span className="font-semibold text-[#213263]">
               {[preselect.chargerType, preselect.propertyType].filter(Boolean).join(' • ')}
@@ -313,12 +313,12 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
                       <span
                         className={`w-4 h-4 rounded-full flex items-center justify-center border transition-all ${
                           selected
-                            ? 'border-[#3B82F6] bg-[#3B82F6]/15 shadow-[0_0_10px_rgba(59,130,246,0.65)]'
-                            : 'border-slate-400 bg-transparent group-hover:border-[#2563EB]'
+                            ? 'border-[#213263] bg-[#213263]/15 shadow-[0_0_10px_rgba(33,50,99,0.18)]'
+                            : 'border-slate-400 bg-transparent group-hover:border-[#213263]'
                         }`}
                       >
                         {selected && (
-                          <span className="w-2 h-2 rounded-full bg-[#3B82F6]" />
+                          <span className="w-2 h-2 rounded-full bg-[#213263]" />
                         )}
                       </span>
                       <span
@@ -339,7 +339,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
               {errorMessage && (
                 <div
                   role="alert"
-                  className="mb-3 rounded-2xl border border-[#2563EB]/20 bg-[#EEF2FF] p-3.5 text-sm text-[#334155]"
+                  className="mb-3 rounded-2xl border border-[#213263]/20 bg-[#EEF1F7] p-3.5 text-sm text-[#334155]"
                 >
                   {errorMessage}
                 </div>
@@ -347,7 +347,7 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full rounded-full border border-[#213263]/20 bg-white py-3.5 font-display text-base font-semibold tracking-wide text-[#213263] transition-colors hover:bg-[#EEF2FF] cursor-pointer"
+                className="w-full rounded-full border border-[#213263]/20 bg-white py-3.5 font-display text-base font-semibold tracking-wide text-[#213263] transition-colors hover:bg-[#EEF1F7] cursor-pointer"
               >
                 {isSubmitting ? 'Submitting...' : 'Submit'}
               </button>
@@ -358,12 +358,12 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
         {/* CONFIRMATION STATE */}
         {submitted && (
           <div className="text-center py-4 space-y-4 relative z-10">
-            <div className="w-16 h-16 rounded-full bg-[#2563EB]/20 border-2 border-[#2563EB] flex items-center justify-center mx-auto shadow-[0_0_24px_rgba(37,99,235,0.4)]">
-              <Check className="w-8 h-8 text-[#2563EB]" />
+            <div className="w-16 h-16 rounded-full bg-[#213263]/10 border-2 border-[#213263] flex items-center justify-center mx-auto shadow-[0_0_24px_rgba(33,50,99,0.18)]">
+              <Check className="w-8 h-8 text-[#213263]" />
             </div>
 
             <div>
-              <span className="inline-block px-3 py-1 rounded-full bg-[#3B82F6]/15 border border-[#3B82F6]/40 text-xs font-mono-tech text-[#3B82F6] mb-2">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#DCE3F0] border border-[#213263]/25 text-xs font-mono-tech text-[#213263] mb-2">
                 Booking ID: {referenceId}
               </span>
               <h4 className="font-display text-xl font-bold text-[#213263]">
@@ -375,12 +375,12 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({ preselect })
                   {submittedDetails?.firstName} {submittedDetails?.lastName}
                 </span>
                 . Our EV Infrastructure Specialist for{' '}
-                <span className="font-medium text-[#2563EB]">{submittedDetails?.city || 'Mumbai'}</span> will contact you
+                <span className="font-medium text-[#213263]">{submittedDetails?.city || 'Mumbai'}</span> will contact you
                 within 4 business hours to schedule your Free Site Assessment.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#213263]/10 bg-[#F5F8FF] p-3.5 text-left text-xs">
+            <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#213263]/10 bg-[#F6F8FC] p-3.5 text-left text-xs">
               <div>
                 <span className="block text-[#64748B]">Applicant Type</span>
                 <span className="font-semibold text-[#213263]">{submittedDetails?.proceedAs} Partner</span>

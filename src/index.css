@@ -3,11 +3,11 @@
 :root {
   --brand-primary: #213263;
   --brand-deep: #152042;
-  --brand-accent: #2563EB;
-  --brand-blue: #3B82F6;
-  --brand-blue-light: #60A5FA;
-  --brand-ice: #DCE5FB;
-  --brand-ice-soft: #EEF2FF;
+  --brand-accent: #213263;
+  --brand-blue: #2E4480;
+  --brand-blue-light: #DCE3F0;
+  --brand-ice: #DCE3F0;
+  --brand-ice-soft: #EEF1F7;
   --text-primary: #111827;
   --text-secondary: #4B5563;
   --font-brand: 'Orbitron', sans-serif;
@@ -73,9 +73,9 @@ body {
 }
 
 .btn-primary-glow:hover {
-  background: var(--brand-accent);
-  border-color: var(--brand-accent);
-  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  box-shadow: 0 8px 20px rgba(33, 50, 99, 0.18);
   transform: translateY(-1px);
 }
 
@@ -92,14 +92,14 @@ body {
 .capsule-input-wrap:focus-within {
   border-color: var(--brand-blue);
   background: #FFFFFF;
-  box-shadow: 0 0 16px rgba(59, 130, 246, 0.24);
+  box-shadow: 0 0 16px rgba(33, 50, 99, 0.18);
 }
 
 .bg-circuit-pattern {
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(96, 165, 250, 0.07) 0%, transparent 60%),
-    linear-gradient(rgba(37, 99, 235, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.025) 1px, transparent 1px);
+    radial-gradient(circle at 50% 0%, rgba(46, 68, 128, 0.07) 0%, transparent 60%),
+    linear-gradient(rgba(33, 50, 99, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33, 50, 99, 0.025) 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
 }
 
@@ -114,9 +114,24 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--brand-primary);
   border-radius: 4px;
-  border: 1px solid rgba(37, 99, 235, 0.2);
+  border: 1px solid rgba(33, 50, 99, 0.2);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-accent);
+  background: var(--brand-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reduce-motion-static {
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    rotate: none !important;
+    transition: none !important;
+  }
+
+  .reduce-motion-scale {
+    scale: none !important;
+    transition: none !important;
+  }
 }

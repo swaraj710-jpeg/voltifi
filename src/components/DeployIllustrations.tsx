@@ -6,6 +6,7 @@ import React, { useState } from 'react';
  */
 export const RupeeTrendGraphic: React.FC = () => {
   const [hoveredBar, setHoveredBar] = useState<number | null>(null);
+  const [animatedBar, setAnimatedBar] = useState<number | null>(null);
 
   const bars = [
     { x: 24, width: 34, height: 34, label: 'FY24', val: '₹2,200cr' },
@@ -21,32 +22,34 @@ export const RupeeTrendGraphic: React.FC = () => {
   return (
     <div className="relative w-full h-36 sm:h-40 flex items-end justify-center pt-2 select-none">
       {hoveredBar !== null && (
-        <div className="absolute -top-2 right-2 z-20 px-2.5 py-1 rounded-md bg-white/95 border border-[#213263]/15 text-xs font-mono-tech text-[#2563EB] shadow-sm pointer-events-none">
+        <div className="absolute -top-2 right-2 z-20 px-2.5 py-1 rounded-md bg-white/95 border border-[#213263]/15 text-xs font-mono-tech text-[#213263] shadow-sm pointer-events-none">
           {bars[hoveredBar].label}:{' '}
           <span className="text-[#213263] font-semibold">{bars[hoveredBar].val}</span>
         </div>
       )}
       <svg
-        viewBox="0 0 360 135"
+        viewBox="0 -22 360 157"
         className="w-full h-full overflow-visible"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
           <linearGradient id="barCyanGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#3B82F6" />
-            <stop offset="50%" stopColor="#2563EB" />
-            <stop offset="100%" stopColor="#2563EB" stopOpacity="0.35" />
+            <stop offset="0%" stopColor="#152042" />
+            <stop offset="50%" stopColor="#213263" />
+            <stop offset="100%" stopColor="#2E4480" stopOpacity="0.6" />
           </linearGradient>
           <linearGradient id="barActiveGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#EEF2FF" />
-            <stop offset="40%" stopColor="#3B82F6" />
-            <stop offset="100%" stopColor="#2563EB" stopOpacity="0.6" />
+            <stop offset="0%" stopColor="#2E4480" />
+            <stop offset="40%" stopColor="#213263" />
+            <stop offset="100%" stopColor="#152042" stopOpacity="0.8" />
           </linearGradient>
           <filter id="barNeonGlow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feFlood floodColor="#213263" floodOpacity="0.18" />
+            <feComposite in2="blur" operator="in" />
             <feMerge>
-              <feMergeNode in="blur" />
+              <feMergeNode />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
@@ -55,7 +58,7 @@ export const RupeeTrendGraphic: React.FC = () => {
         {/* Subtle horizontal reference grid lines */}
         <line x1="12" y1="36" x2="346" y2="36" stroke="#94A3B8" strokeOpacity="0.1" strokeDasharray="3 3" />
         <line x1="12" y1="78" x2="346" y2="78" stroke="#94A3B8" strokeOpacity="0.1" strokeDasharray="3 3" />
-        <line x1="12" y1={baseLineY} x2="346" y2={baseLineY} stroke="#2563EB" strokeOpacity="0.35" strokeWidth="1.5" />
+        <line x1="12" y1={baseLineY} x2="346" y2={baseLineY} stroke="#213263" strokeOpacity="0.18" strokeWidth="1.5" />
 
         {/* Glowing Bar Graphs */}
         {bars.map((bar, idx) => {
@@ -64,9 +67,23 @@ export const RupeeTrendGraphic: React.FC = () => {
           return (
             <g
               key={bar.label}
-              className="cursor-pointer"
-              onMouseEnter={() => setHoveredBar(idx)}
-              onMouseLeave={() => setHoveredBar(null)}
+              className="reduce-motion-static cursor-pointer transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-[1.22] group-focus-within:scale-y-[1.22] hover:drop-shadow-[0_6px_12px_rgba(33,50,99,0.28)] motion-reduce:scale-100 motion-reduce:transform-none motion-reduce:transition-none"
+              style={{
+                transformBox: 'fill-box',
+                transformOrigin: 'center bottom',
+                transitionDelay: `${idx * 45}ms`,
+                scale: animatedBar === idx ? '1 1.28' : undefined,
+              }}
+              onMouseEnter={() => {
+                setHoveredBar(idx);
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                  setAnimatedBar(idx);
+                }
+              }}
+              onMouseLeave={() => {
+                setHoveredBar(null);
+                setAnimatedBar(null);
+              }}
               filter="url(#barNeonGlow)"
             >
               <rect
@@ -76,8 +93,8 @@ export const RupeeTrendGraphic: React.FC = () => {
                 height={bar.height}
                 rx="6"
                 fill={isHovered ? 'url(#barActiveGrad)' : 'url(#barCyanGrad)'}
-                stroke={isHovered ? '#FFFFFF' : '#3B82F6'}
-                strokeOpacity={isHovered ? '0.9' : '0.55'}
+                stroke={isHovered ? '#FFFFFF' : '#2E4480'}
+                strokeOpacity={isHovered ? '0.9' : '0.65'}
                 strokeWidth="1.2"
               />
               {/* Glowing top cap highlight on each bar */}
@@ -86,7 +103,7 @@ export const RupeeTrendGraphic: React.FC = () => {
                 y1={y + 2}
                 x2={bar.x + bar.width - 5}
                 y2={y + 2}
-                stroke="#EEF2FF"
+                stroke="#DCE3F0"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeOpacity="0.8"
@@ -117,7 +134,7 @@ export const YoYGrowthChart: React.FC = () => {
     <div className="relative w-full h-36 sm:h-40 flex items-end justify-center pt-2 select-none">
       {hoveredIdx !== null && (
         <div
-          className="absolute -top-2 right-2 z-20 px-2.5 py-1 rounded-md bg-white/95 border border-[#213263]/15 text-xs font-mono-tech text-[#2563EB] shadow-sm pointer-events-none"
+          className="absolute -top-2 right-2 z-20 px-2.5 py-1 rounded-md bg-white/95 border border-[#213263]/15 text-xs font-mono-tech text-[#213263] shadow-sm pointer-events-none"
         >
           {milestones[hoveredIdx].year}:{' '}
           <span className="text-[#213263] font-semibold">{milestones[hoveredIdx].val}</span>
@@ -131,14 +148,13 @@ export const YoYGrowthChart: React.FC = () => {
       >
         <defs>
           <linearGradient id="gaugeArcGrad" x1="15" y1="110" x2="125" y2="25" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#2563EB" />
-            <stop offset="60%" stopColor="#2563EB" />
-            <stop offset="100%" stopColor="#3B82F6" />
+            <stop offset="0%" stopColor="#152042" />
+            <stop offset="60%" stopColor="#213263" />
+            <stop offset="100%" stopColor="#2E4480" />
           </linearGradient>
           <linearGradient id="splineAreaGrad" x1="250" y1="18" x2="250" y2="126" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#2563EB" stopOpacity="0.4" />
-            <stop offset="65%" stopColor="#3B82F6" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.0" />
+            <stop offset="0%" stopColor="#213263" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#213263" stopOpacity="0" />
           </linearGradient>
           <filter id="dotGlow" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="3" result="blur" />
@@ -154,7 +170,7 @@ export const YoYGrowthChart: React.FC = () => {
           {/* Background track arc */}
           <path
             d="M 18 96 A 48 48 0 1 1 114 96"
-            stroke="#DCE5FB"
+            stroke="#DCE3F0"
             strokeWidth="10"
             strokeLinecap="round"
           />
@@ -165,13 +181,14 @@ export const YoYGrowthChart: React.FC = () => {
             strokeWidth="10"
             strokeLinecap="round"
             filter="url(#dotGlow)"
+            className="transition-[filter] duration-500 group-hover:drop-shadow-[0_0_8px_rgba(33,50,99,0.28)] group-focus-within:drop-shadow-[0_0_8px_rgba(33,50,99,0.28)] motion-reduce:transition-none"
           />
           {/* Inner dashed ring */}
           <circle
             cx="66"
             cy="74"
             r="32"
-            stroke="#2563EB"
+            stroke="#213263"
             strokeOpacity="0.3"
             strokeWidth="1.5"
             strokeDasharray="3 3"
@@ -180,7 +197,7 @@ export const YoYGrowthChart: React.FC = () => {
             x="66"
             y="73"
             textAnchor="middle"
-            fill="#213263"
+            fill="#152042"
             fontSize="14"
             fontWeight="800"
             fontFamily="Outfit, sans-serif"
@@ -191,7 +208,7 @@ export const YoYGrowthChart: React.FC = () => {
             x="66"
             y="87"
             textAnchor="middle"
-            fill="#2563EB"
+            fill="#213263"
             fontSize="9"
             fontWeight="600"
             fontFamily="JetBrains Mono, monospace"
@@ -201,74 +218,85 @@ export const YoYGrowthChart: React.FC = () => {
         </g>
 
         {/* Right Side: Smooth Exponential S-Curve + Stepped Impulse Bars */}
-        <line x1="145" y1="124" x2="365" y2="124" stroke="#2563EB" strokeOpacity="0.35" strokeWidth="1.5" />
+        <line x1="145" y1="124" x2="365" y2="124" stroke="#213263" strokeOpacity="0.18" strokeWidth="1.5" />
 
         {/* Shaded area under smooth exponential curve */}
-        <path
-          d="M 155 112 C 190 108, 235 88, 280 64 C 315 45, 335 32, 352 20 L 352 124 L 155 124 Z"
-          fill="url(#splineAreaGrad)"
-        />
-
-        {/* Vertical stem lines from baseline to curve points */}
-        {milestones.map((pt, i) => (
-          <line
-            key={`stem-${i}`}
-            x1={pt.x}
-            y1={pt.y}
-            x2={pt.x}
-            y2={124}
-            stroke="#3B82F6"
-            strokeOpacity="0.3"
-            strokeWidth="1.5"
-            strokeDasharray="3 3"
+        <g
+          className="reduce-motion-static transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-[1.12] group-focus-within:scale-y-[1.12] motion-reduce:scale-100 motion-reduce:transform-none motion-reduce:transition-none"
+          style={{ transformBox: 'fill-box', transformOrigin: 'center bottom' }}
+        >
+          <path
+            d="M 155 112 C 190 108, 235 88, 280 64 C 315 45, 335 32, 352 20 L 352 124 L 155 124 Z"
+            fill="url(#splineAreaGrad)"
           />
-        ))}
 
-        {/* Smooth Exponential Growth Curve */}
-        <path
-          d="M 155 112 C 190 108, 235 88, 280 64 C 315 45, 335 32, 352 20"
-          stroke="url(#gaugeArcGrad)"
-          strokeWidth="4"
-          strokeLinecap="round"
-          filter="url(#dotGlow)"
-        />
-
-        {/* Upward arrow tip at 2030E peak */}
-        <path
-          d="M 341 21 L 353 19 L 350 31"
-          stroke="#3B82F6"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        {/* Interactive Milestone Nodes */}
-        {milestones.map((pt, i) => (
-          <g
-            key={`ms-${i}`}
-            filter="url(#dotGlow)"
-            className="cursor-pointer"
-            onMouseEnter={() => setHoveredIdx(i)}
-            onMouseLeave={() => setHoveredIdx(null)}
-          >
-            <circle
-              cx={pt.x}
-              cy={pt.y}
-              r={hoveredIdx === i ? '7' : '5'}
-              fill={i === 2 ? '#3B82F6' : '#2563EB'}
+          {/* Vertical stem lines from baseline to curve points */}
+          {milestones.map((pt, i) => (
+            <line
+              key={`stem-${i}`}
+              x1={pt.x}
+              y1={pt.y}
+              x2={pt.x}
+              y2={124}
+              stroke="#2E4480"
+              strokeOpacity="0.3"
+              strokeWidth="1.5"
+              strokeDasharray="3 3"
             />
-            <circle cx={pt.x} cy={pt.y} r="2.2" fill="#FFFFFF" />
-            <text
-              x={pt.x}
-              y={pt.y - 10}
-              textAnchor="middle"
-              fill="#475569"
-              fontSize="9"
-              fontFamily="JetBrains Mono, monospace"
+          ))}
+
+          {/* Smooth Exponential Growth Curve */}
+          <path
+            d="M 155 112 C 190 108, 235 88, 280 64 C 315 45, 335 32, 352 20"
+            stroke="url(#gaugeArcGrad)"
+            strokeWidth="4"
+            strokeLinecap="round"
+            filter="url(#dotGlow)"
+          />
+
+          {/* Upward arrow tip at 2030E peak */}
+          <path
+            d="M 341 21 L 353 19 L 350 31"
+            stroke="#2E4480"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {/* Interactive Milestone Nodes */}
+          {milestones.map((pt, i) => (
+            <g
+              key={`ms-${i}`}
+              filter="url(#dotGlow)"
+              className="cursor-pointer"
+              onMouseEnter={() => setHoveredIdx(i)}
+              onMouseLeave={() => setHoveredIdx(null)}
             >
-              {pt.year}
-            </text>
-          </g>
+              <circle
+                cx={pt.x}
+                cy={pt.y}
+                r={hoveredIdx === i ? '7' : '5'}
+                fill={i === 2 ? '#2E4480' : '#213263'}
+                stroke="#152042"
+                strokeWidth="1.2"
+              />
+              <circle cx={pt.x} cy={pt.y} r="2.2" fill="#FFFFFF" />
+            </g>
+          ))}
+        </g>
+        {milestones.map((pt, i) => (
+          <text
+            key={`label-${i}`}
+            x={pt.x}
+            y={pt.y - 10}
+            textAnchor="middle"
+            fill="#475569"
+            fontSize="9"
+            fontFamily="JetBrains Mono, monospace"
+            pointerEvents="none"
+          >
+            {pt.year}
+          </text>
         ))}
       </svg>
     </div>
@@ -284,34 +312,34 @@ export const ProcessStepIcon: React.FC<{
 }> = ({ iconKey, active }) => {
   const badgeThemes: Record<string, { outer: string; inner: string; iconColor: string }> = {
     assessment: {
-      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
-      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
-      iconColor: 'text-[#2563EB]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#213263]/40',
+      inner: 'border-[#213263]/20 bg-[#EEF1F7]',
+      iconColor: 'text-[#213263]',
     },
     plan: {
-      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
-      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
-      iconColor: 'text-[#2563EB]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#213263]/40',
+      inner: 'border-[#213263]/20 bg-[#EEF1F7]',
+      iconColor: 'text-[#213263]',
     },
     install: {
-      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
-      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
-      iconColor: 'text-[#2563EB]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#213263]/40',
+      inner: 'border-[#213263]/20 bg-[#EEF1F7]',
+      iconColor: 'text-[#213263]',
     },
     onboard: {
-      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
-      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
-      iconColor: 'text-[#2563EB]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#213263]/40',
+      inner: 'border-[#213263]/20 bg-[#EEF1F7]',
+      iconColor: 'text-[#213263]',
     },
     maintenance: {
-      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
-      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
-      iconColor: 'text-[#2563EB]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#213263]/40',
+      inner: 'border-[#213263]/20 bg-[#EEF1F7]',
+      iconColor: 'text-[#213263]',
     },
     support: {
-      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#2563EB]/40',
-      inner: 'border-[#2563EB]/20 bg-[#EEF2FF]',
-      iconColor: 'text-[#2563EB]',
+      outer: 'bg-white border border-[#213263]/15 shadow-sm group-hover:border-[#213263]/40',
+      inner: 'border-[#213263]/20 bg-[#EEF1F7]',
+      iconColor: 'text-[#213263]',
     },
   };
 
@@ -336,7 +364,7 @@ export const ProcessStepIcon: React.FC<{
           <svg className={`w-6 h-6 ${theme.iconColor}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
             <rect x="5" y="3" width="14" height="18" rx="2" />
             <path d="M9 7h6M9 11h6M9 15h4" />
-            <circle cx="16.5" cy="16.5" r="2.5" fill="#1E3A8A" />
+            <circle cx="16.5" cy="16.5" r="2.5" fill="#213263" />
             <path d="M15.5 16.5l.8.8 1.7-1.7" />
           </svg>
         )}
@@ -392,7 +420,7 @@ export const DeploymentIllustration: React.FC<{
     return (
       <svg
         viewBox="0 0 120 105"
-        className="w-24 h-24 mx-auto text-[#60A5FA] group-hover:text-[#60A5FA] transition-colors duration-300"
+        className="w-24 h-24 mx-auto text-[#213263] group-hover:text-[#2E4480] transition-colors duration-300"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -463,7 +491,7 @@ export const DeploymentIllustration: React.FC<{
     return (
       <svg
         viewBox="0 0 120 105"
-        className="w-24 h-24 mx-auto text-[#60A5FA] group-hover:text-[#60A5FA] transition-colors duration-300"
+        className="w-24 h-24 mx-auto text-[#213263] group-hover:text-[#2E4480] transition-colors duration-300"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -542,7 +570,7 @@ export const DeploymentIllustration: React.FC<{
     return (
       <svg
         viewBox="0 0 120 105"
-        className="w-24 h-24 mx-auto text-[#60A5FA] group-hover:text-[#60A5FA] transition-colors duration-300"
+        className="w-24 h-24 mx-auto text-[#213263] group-hover:text-[#2E4480] transition-colors duration-300"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -605,7 +633,7 @@ export const DeploymentIllustration: React.FC<{
   return (
     <svg
       viewBox="0 0 120 105"
-      className="w-24 h-24 mx-auto text-[#2563EB] group-hover:text-[#3B82F6] transition-colors duration-300"
+      className="w-24 h-24 mx-auto text-[#213263] group-hover:text-[#2E4480] transition-colors duration-300"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
